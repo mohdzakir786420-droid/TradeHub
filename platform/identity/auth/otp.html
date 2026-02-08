@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TradeHub | Verify OTP</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+
+    <style>
+      input::-webkit-outer-spin-button,
+      input::-webkit-inner-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+      }
+    </style>
+  </head>
+
+  <body class="bg-[#f0f2f5] min-h-screen flex items-center justify-center p-4">
+    <div
+      class="bg-white w-full max-w-md rounded-2xl shadow-xl overflow-hidden border-t-4 border-[#2874f0]"
+    >
+      <div class="p-8 text-center">
+        <h1 class="text-2xl font-bold text-gray-800 mb-2">Verify OTP</h1>
+        <p class="text-sm text-gray-500 mb-8">
+          Enter the 4-digit code sent to your mobile number
+        </p>
+
+        <form id="otpForm" class="space-y-8">
+          <!-- OTP BOXES -->
+          <div class="flex justify-between gap-3 px-4">
+            <input
+              class="otp-input"
+              maxlength="1"
+              inputmode="numeric"
+              pattern="[0-9]*"
+              autofocus
+            />
+            <input
+              class="otp-input"
+              maxlength="1"
+              inputmode="numeric"
+              pattern="[0-9]*"
+            />
+            <input
+              class="otp-input"
+              maxlength="1"
+              inputmode="numeric"
+              pattern="[0-9]*"
+            />
+            <input
+              class="otp-input"
+              maxlength="1"
+              inputmode="numeric"
+              pattern="[0-9]*"
+            />
+          </div>
+
+          <!-- ERROR -->
+          <p id="errorMsg" class="text-red-500 text-sm hidden">
+            Please enter a valid OTP
+          </p>
+
+          <!-- RESEND -->
+          <div class="text-sm">
+            <span class="text-gray-400">Didn't receive the code?</span>
+            <button
+              type="button"
+              id="resendBtn"
+              class="text-[#2874f0] font-bold ml-1"
+              disabled
+            >
+              Resend in <span id="timer">30</span>s
+            </button>
+          </div>
+
+          <!-- SUBMIT -->
+          <button
+            type="submit"
+            class="w-full bg-[#2874f0] text-white py-4 rounded-xl font-bold text-lg hover:bg-blue-700 active:scale-95 transition-all shadow-lg"
+          >
+            Verify & Proceed <i class="fa fa-check-circle ml-2"></i>
+          </button>
+        </form>
+
+        <div class="mt-8">
+          <a
+            href="register.html"
+            class="text-sm text-gray-400 font-medium hover:text-[#2874f0]"
+          >
+            <i class="fa fa-arrow-left mr-1"></i> Change Mobile Number
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const inputs = document.querySelectorAll(".otp-input");
+      const form = document.getElementById("otpForm");
+      const errorMsg = document.getElementById("errorMsg");
+      const resendBtn = document.getElementById("resendBtn");
+      const timerSpan = document.getElementById("timer");
+
+      // Auto move focus
+      inputs.forEach((input, index) => {
+        input.className =
+          "otp-input w-14 h-14 text-center text-2xl font-bold border-2 border-gray-100 rounded-xl focus:border-[#2874f0] outline-none transition-all";
+
+        input.addEventListener("input", () => {
+          if (input.value && index < inputs.length - 1) {
+            inputs[index + 1].focus();
+          }
+        });
+
+        input.addEventListener("keydown", (e) => {
+          if (e.key === "Backspace" && !input.value && index > 0) {
+            inputs[index - 1].focus();
+          }
+        });
+      });
+
+      // OTP Submit
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        let otp = "";
+        inputs.forEach((i) => (otp += i.value));
+
+        if (otp.length !== 4 || !/^\d{4}$/.test(otp)) {
+          errorMsg.classList.remove("hidden");
+          return;
+        }
+
+        errorMsg.classList.add("hidden");
+
+        // DEMO SUCCESS
+        window.location.href = "login.html";
+      });
+
+      // Resend Timer
+      let timeLeft = 30;
+      const timer = setInterval(() => {
+        timeLeft--;
+        timerSpan.textContent = timeLeft;
+
+        if (timeLeft <= 0) {
+          clearInterval(timer);
+          resendBtn.disabled = false;
+          resendBtn.textContent = "Resend OTP";
+        }
+      }, 1000);
+    </script>
+  </body>
+</html>

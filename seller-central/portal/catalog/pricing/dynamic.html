@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TradeHub | Retail Pricing</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+  </head>
+
+  <body class="bg-[#f8fafc] min-h-screen pb-20">
+    <header
+      class="bg-white border-b px-8 py-5 flex justify-between items-center sticky top-0 z-20 shadow-sm"
+    >
+      <h1 class="text-xl font-black">Retail Pricing Center</h1>
+      <button
+        onclick="saveRetailPrice()"
+        class="px-8 py-2.5 rounded-xl bg-gray-900 text-white font-bold shadow-xl hover:bg-black"
+      >
+        Update Price
+      </button>
+    </header>
+
+    <main class="max-w-4xl mx-auto mt-12 px-4">
+      <!-- PRODUCT -->
+      <div
+        class="bg-white p-6 rounded-3xl border shadow-sm mb-8 flex items-center"
+      >
+        <div class="flex-1">
+          <h4 class="font-black text-gray-800">iPhone 13 – 128GB</h4>
+          <p class="text-xs text-gray-400 font-bold uppercase">
+            Refurbished | Grade A+ | Black
+          </p>
+        </div>
+      </div>
+
+      <!-- PRICING -->
+      <div class="bg-white rounded-3xl shadow-sm border overflow-hidden">
+        <div class="p-8 grid md:grid-cols-2 gap-8">
+          <!-- MRP -->
+          <div>
+            <label class="text-[10px] font-black uppercase text-gray-400"
+              >MRP</label
+            >
+            <input
+              id="mrp"
+              type="number"
+              value="59900"
+              class="w-full mt-1 px-6 py-4 bg-gray-100 rounded-2xl font-black text-gray-400 line-through"
+              readonly
+            />
+          </div>
+
+          <!-- SELLING -->
+          <div>
+            <label class="text-[10px] font-black uppercase text-blue-600"
+              >Your Selling Price</label
+            >
+            <input
+              id="sellingPrice"
+              type="number"
+              value="38500"
+              oninput="recalculate()"
+              class="w-full mt-1 px-6 py-4 bg-blue-50 rounded-2xl font-black text-xl text-gray-800 border-2 border-blue-200"
+            />
+            <div class="flex justify-between mt-2 text-[10px] font-bold">
+              <span id="discountText" class="text-green-600"></span>
+              <span id="priceHint" class="text-gray-400"></span>
+            </div>
+          </div>
+
+          <!-- FLASH SALE -->
+          <div
+            class="md:col-span-2 p-6 bg-orange-50 rounded-3xl border flex justify-between items-center"
+          >
+            <div>
+              <p class="font-black text-gray-800">Flash Sale</p>
+              <p class="text-[10px] text-gray-500">Extra 5% instant discount</p>
+            </div>
+            <input id="flashSale" type="checkbox" onchange="recalculate()" />
+          </div>
+        </div>
+
+        <!-- SETTLEMENT -->
+        <div
+          class="px-8 py-6 bg-blue-900 text-white flex justify-between items-center"
+        >
+          <p class="text-xs font-bold uppercase">Estimated Settlement</p>
+          <div class="text-right">
+            <p id="settlement" class="text-xl font-black"></p>
+            <p class="text-[9px] opacity-60">(After commission & GST)</p>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script>
+      const COMMISSION = 0.08; // 8%
+      const GST = 0.18; // 18%
+
+      function recalculate() {
+        const mrp = +document.getElementById("mrp").value;
+        let price = +document.getElementById("sellingPrice").value;
+        const flash = document.getElementById("flashSale").checked;
+
+        if (price > mrp) {
+          document.getElementById("priceHint").innerText =
+            "Price exceeds MRP ⚠️";
+        } else {
+          document.getElementById("priceHint").innerText = "Competitive Price";
+        }
+
+        let finalPrice = flash ? price * 0.95 : price;
+
+        const discount = Math.round(((mrp - finalPrice) / mrp) * 100);
+        document.getElementById("discountText").innerText =
+          discount > 0 ? `Discount: ${discount}% OFF` : "No discount";
+
+        const commissionAmt = finalPrice * COMMISSION;
+        const gstAmt = commissionAmt * GST;
+        const settlement = finalPrice - commissionAmt - gstAmt;
+
+        document.getElementById("settlement").innerText =
+          "₹ " + settlement.toFixed(0);
+      }
+
+      function saveRetailPrice() {
+        const data = {
+          productId: "IP13-128-A+",
+          mrp: +mrp.value,
+          sellingPrice: +sellingPrice.value,
+          flashSale: flashSale.checked,
+          settlement: document.getElementById("settlement").innerText,
+        };
+        console.log("RETAIL PRICE PAYLOAD:", data);
+        alert("Retail price updated (check console)");
+      }
+
+      recalculate();
+    </script>
+  </body>
+</html>

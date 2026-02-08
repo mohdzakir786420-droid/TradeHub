@@ -1,0 +1,157 @@
+/* =====================================================
+   TradeHub Global Stylesheet (Enterprise Grade)
+   Purpose: Unified premium design system
+===================================================== */
+
+:root {
+  /* Brand Colors */
+  --th-blue: #2563eb;
+  --th-dark: #0f172a;
+  --th-green: #10b981;
+  --th-red: #ef4444;
+
+  /* Surface & Effects */
+  --th-surface: #f8fafc;
+  --th-glass-bg: rgba(255, 255, 255, 0.82);
+  --th-glass-border: rgba(229, 231, 235, 0.6);
+
+  /* Shadows */
+  --th-shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.06);
+  --th-shadow-hover: 0 25px 50px -12px rgba(0, 0, 0, 0.12);
+
+  /* Motion */
+  --th-transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* =====================================================
+   Base Reset & Typography
+===================================================== */
+
+html {
+  scroll-behavior: smooth;
+  font-family:
+    "Inter",
+    system-ui,
+    -apple-system,
+    sans-serif;
+}
+
+body {
+  background: var(--th-surface);
+  color: var(--th-dark);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* =====================================================
+   Premium Glass Card Component
+===================================================== */
+
+.th-card {
+  background: var(--th-glass-bg);
+  border: 1px solid var(--th-glass-border);
+  border-radius: 2.5rem;
+  padding: 2rem;
+  box-shadow: var(--th-shadow-soft);
+  transition:
+    transform var(--th-transition),
+    box-shadow var(--th-transition);
+}
+
+/* Backdrop support with graceful fallback */
+@supports (backdrop-filter: blur(12px)) {
+  .th-card {
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+}
+
+.th-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--th-shadow-hover);
+}
+
+/* =====================================================
+   Action Buttons (Accessible & Scalable)
+===================================================== */
+
+.btn-primary {
+  background: var(--th-dark);
+  color: #ffffff;
+  padding: 1rem 2rem;
+  border-radius: 1.25rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.7rem;
+  border: none;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease;
+}
+
+.btn-primary:hover {
+  background: var(--th-blue);
+  transform: scale(1.06);
+}
+
+/* Keyboard Accessibility */
+.btn-primary:focus-visible {
+  outline: 3px solid var(--th-blue);
+  outline-offset: 3px;
+}
+
+/* Disabled State */
+.btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* =====================================================
+   Modern Scrollbar (Cross-Browser)
+===================================================== */
+
+/* WebKit */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #e2e8f0;
+  border-radius: 10px;
+}
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #e2e8f0 transparent;
+}
+
+/* =====================================================
+   Utility Helpers (Future Scaling)
+===================================================== */
+
+.th-text-success {
+  color: var(--th-green);
+}
+.th-text-danger {
+  color: var(--th-red);
+}
+.th-bg-dark {
+  background: var(--th-dark);
+  color: white;
+}
+.th-bg-blue {
+  background: var(--th-blue);
+  color: white;
+}

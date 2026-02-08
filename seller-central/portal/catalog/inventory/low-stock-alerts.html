@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TradeHub | Stock Management</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+  </head>
+
+  <body class="bg-[#f8fafc] min-h-screen">
+    <main class="max-w-6xl mx-auto p-8">
+      <h2 class="text-3xl font-black text-gray-900 mb-8">Stock Management</h2>
+
+      <div
+        class="bg-white rounded-[2rem] shadow-sm border border-gray-100 overflow-hidden"
+      >
+        <table class="w-full">
+          <thead class="bg-gray-50">
+            <tr>
+              <th class="px-8 py-5 text-left text-xs font-black text-gray-400">
+                Product
+              </th>
+              <th
+                class="px-8 py-5 text-center text-xs font-black text-gray-400"
+              >
+                Stock
+              </th>
+              <th class="px-8 py-5 text-left text-xs font-black text-gray-400">
+                Status
+              </th>
+            </tr>
+          </thead>
+
+          <tbody class="divide-y">
+            <!-- PRODUCT 1 -->
+            <tr>
+              <td class="px-8 py-6 font-black">Samsung Galaxy S24 Ultra</td>
+
+              <td class="px-8 py-6 text-center">
+                <div class="flex justify-center items-center gap-3">
+                  <button
+                    onclick="changeStock(this, -1)"
+                    class="w-8 h-8 bg-gray-100 rounded-lg"
+                  >
+                    -
+                  </button>
+
+                  <input
+                    type="number"
+                    min="0"
+                    class="stock-input w-20 text-center py-2 bg-gray-50 rounded-xl font-black outline-none"
+                    data-id="s24"
+                  />
+
+                  <button
+                    onclick="changeStock(this, 1)"
+                    class="w-8 h-8 bg-gray-100 rounded-lg"
+                  >
+                    +
+                  </button>
+                </div>
+              </td>
+
+              <td class="px-8 py-6">
+                <span
+                  id="status-s24"
+                  class="font-black text-xs uppercase"
+                ></span>
+              </td>
+            </tr>
+
+            <!-- PRODUCT 2 -->
+            <tr>
+              <td class="px-8 py-6 font-black">iPhone 13 (Refurbished)</td>
+
+              <td class="px-8 py-6 text-center">
+                <div class="flex justify-center items-center gap-3">
+                  <button
+                    onclick="changeStock(this, -1)"
+                    class="w-8 h-8 bg-gray-100 rounded-lg"
+                  >
+                    -
+                  </button>
+
+                  <input
+                    type="number"
+                    min="0"
+                    class="stock-input w-20 text-center py-2 bg-gray-50 rounded-xl font-black outline-none"
+                    data-id="iphone13"
+                  />
+
+                  <button
+                    onclick="changeStock(this, 1)"
+                    class="w-8 h-8 bg-gray-100 rounded-lg"
+                  >
+                    +
+                  </button>
+                </div>
+              </td>
+
+              <td class="px-8 py-6">
+                <span
+                  id="status-iphone13"
+                  class="font-black text-xs uppercase"
+                ></span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+
+    <!-- ================= LOGIC ================= -->
+    <script>
+      function updateStatus(input) {
+        const stock = parseInt(input.value);
+        const id = input.dataset.id;
+        const status = document.getElementById("status-" + id);
+
+        status.className = "font-black text-xs uppercase";
+
+        if (stock === 0) {
+          status.textContent = "Out of Stock";
+          status.classList.add("text-red-600");
+        } else if (stock <= 10) {
+          status.textContent = "Low Stock";
+          status.classList.add("text-orange-500", "animate-pulse");
+        } else {
+          status.textContent = "In Stock";
+          status.classList.add("text-green-600");
+        }
+
+        localStorage.setItem("stock-" + id, stock);
+      }
+
+      function changeStock(btn, delta) {
+        const input =
+          delta > 0 ? btn.previousElementSibling : btn.nextElementSibling;
+        let value = parseInt(input.value || 0) + delta;
+        if (value < 0) value = 0;
+        input.value = value;
+        updateStatus(input);
+      }
+
+      // Load saved data
+      document.querySelectorAll(".stock-input").forEach((input) => {
+        const saved = localStorage.getItem("stock-" + input.dataset.id);
+        input.value = saved !== null ? saved : 15;
+        updateStatus(input);
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TradeHub Security | Session Control</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              brand: "#3b82f6",
+              danger: "#ef4444",
+              dark: "#020617",
+            },
+          },
+        },
+      };
+    </script>
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+  </head>
+
+  <body class="bg-[#0b0f1a] text-slate-300 min-h-screen pb-20 font-sans">
+    <main class="max-w-5xl mx-auto p-10">
+      <!-- HEADER -->
+      <header
+        class="mb-12 border-b border-white/5 pb-8 flex justify-between items-end"
+      >
+        <div>
+          <h1 class="text-3xl font-black italic text-white tracking-tight">
+            Active <span class="text-brand">Sessions</span>
+          </h1>
+          <p class="text-sm text-slate-500 mt-2 font-medium">
+            Monitor and terminate active authenticated devices.
+          </p>
+        </div>
+
+        <button data-action="logout-all" class="btn-danger-outline">
+          Log Out All Other Devices
+        </button>
+      </header>
+
+      <!-- SESSION LIST -->
+      <section class="space-y-6">
+        <!-- CURRENT SESSION -->
+        <article
+          data-session-id="sess_current"
+          data-device-type="desktop"
+          data-trust="primary"
+          class="session-card active"
+        >
+          <div class="session-left">
+            <div class="icon-primary">
+              <i class="fa fa-desktop"></i>
+            </div>
+
+            <div>
+              <div class="flex items-center gap-3 mb-1">
+                <h3 class="session-title">Windows 11 • Chrome</h3>
+                <span class="badge-primary">This Device</span>
+              </div>
+              <p class="session-meta">IP: 103.21.144.92 • Indore, India</p>
+            </div>
+          </div>
+
+          <div class="session-status">
+            <p class="status-label">Status</p>
+            <p class="status-active">Active Now</p>
+          </div>
+
+          <i class="fa fa-fingerprint bg-icon"></i>
+        </article>
+
+        <!-- REMOTE SESSION -->
+        <article
+          data-session-id="sess_iphone_15"
+          data-device-type="mobile"
+          data-trust="secondary"
+          class="session-card hoverable"
+        >
+          <div class="session-left">
+            <div class="icon-secondary">
+              <i class="fa fa-mobile-screen-button"></i>
+            </div>
+
+            <div>
+              <h3 class="session-title">iPhone 15 Pro • Safari</h3>
+              <p class="session-meta">IP: 42.105.99.12 • Bengaluru, India</p>
+              <p class="session-last">Last Active: 14 Minutes Ago</p>
+            </div>
+          </div>
+
+          <button data-action="logout-session" class="btn-logout">
+            <i class="fa fa-sign-out-alt"></i>
+          </button>
+        </article>
+      </section>
+
+      <!-- SECURITY INFO -->
+      <aside role="alert" class="security-box mt-16">
+        <div class="icon-warning">
+          <i class="fa fa-circle-info"></i>
+        </div>
+        <div>
+          <h4 class="security-title">Token Expiry & Protection</h4>
+          <p class="security-text">
+            TradeHub sessions use short-lived
+            <strong>JWT access tokens</strong> with rotating refresh tokens. Any
+            password or 2FA change invalidates all sessions globally. If you
+            notice unfamiliar activity, revoke sessions immediately.
+          </p>
+        </div>
+      </aside>
+    </main>
+
+    <!-- UTILITIES -->
+    <style>
+      .btn-danger-outline {
+        @apply bg-red-600/10 text-red-500 border border-red-500/20 px-6 py-3 rounded-2xl font-black text-[10px] uppercase tracking-widest hover:bg-red-600 hover:text-white transition shadow;
+      }
+      .session-card {
+        @apply relative overflow-hidden flex items-center justify-between p-8 rounded-[3.5rem] border;
+      }
+      .session-card.active {
+        @apply bg-brand/5 border-brand/30;
+      }
+      .session-card.hoverable {
+        @apply bg-white/5 border-white/10 hover:border-orange-500/30 transition;
+      }
+      .session-left {
+        @apply flex items-center gap-8;
+      }
+      .session-title {
+        @apply text-lg font-black text-white;
+      }
+      .session-meta {
+        @apply text-xs text-slate-500 font-bold uppercase tracking-wider;
+      }
+      .session-last {
+        @apply text-[10px] text-orange-400 font-black uppercase mt-2 italic;
+      }
+      .icon-primary {
+        @apply w-16 h-16 bg-brand text-white rounded-3xl flex items-center justify-center text-2xl shadow;
+      }
+      .icon-secondary {
+        @apply w-16 h-16 bg-slate-800 text-slate-400 rounded-3xl flex items-center justify-center text-2xl;
+      }
+      .badge-primary {
+        @apply px-3 py-0.5 bg-brand text-[8px] font-black uppercase rounded-full text-white;
+      }
+      .session-status {
+        @apply text-right;
+      }
+      .status-label {
+        @apply text-[10px] font-black text-brand uppercase tracking-widest;
+      }
+      .status-active {
+        @apply text-sm font-black italic text-white;
+      }
+      .btn-logout {
+        @apply w-12 h-12 bg-slate-800 hover:bg-red-600 text-white rounded-2xl flex items-center justify-center transition;
+      }
+      .bg-icon {
+        @apply absolute -right-4 -bottom-4 text-8xl text-brand/10 rotate-12;
+      }
+      .security-box {
+        @apply bg-slate-900 p-10 rounded-[4rem] border border-slate-800 shadow-2xl flex gap-6;
+      }
+      .icon-warning {
+        @apply w-12 h-12 bg-orange-500/20 text-orange-500 rounded-2xl flex items-center justify-center border border-orange-500/20;
+      }
+      .security-title {
+        @apply text-lg font-black text-white italic mb-2;
+      }
+      .security-text {
+        @apply text-xs text-slate-500 leading-relaxed font-medium;
+      }
+    </style>
+  </body>
+</html>

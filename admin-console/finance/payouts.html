@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TradeHub Admin | Payout Management</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              success: "#22c55e",
+              warning: "#f59e0b",
+              danger: "#ef4444",
+              info: "#3b82f6",
+            },
+          },
+        },
+      };
+    </script>
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+  </head>
+
+  <body
+    class="bg-[#f4f7fe] dark:bg-gray-900 min-h-screen text-gray-800 dark:text-gray-100"
+  >
+    <main class="max-w-[1600px] mx-auto p-10 space-y-12">
+      <!-- HEADER -->
+      <section
+        class="flex flex-col md:flex-row justify-between items-end gap-6"
+      >
+        <div>
+          <h2 class="text-3xl font-black italic tracking-tight">
+            Payout Command Center
+          </h2>
+          <p class="text-sm opacity-60">
+            Seller disbursements & bank reconciliation
+          </p>
+        </div>
+
+        <div
+          class="flex items-center space-x-4 bg-white dark:bg-gray-800 p-3 rounded-[2rem] shadow border"
+        >
+          <div class="px-6 border-r border-gray-200 dark:border-gray-700">
+            <p class="text-[9px] uppercase font-black opacity-50">Next Cycle</p>
+            <p class="text-sm font-black">12 Feb, 2026</p>
+          </div>
+          <button class="btn-primary">Initiate Bulk Transfer</button>
+        </div>
+      </section>
+
+      <!-- STATS -->
+      <section class="grid grid-cols-1 md:grid-cols-4 gap-6">
+        <div class="stat-card border-info">
+          <p class="stat-label">Total Payable</p>
+          <h3 class="stat-value">₹ 1.84 Cr</h3>
+        </div>
+
+        <div class="stat-card border-warning">
+          <p class="stat-label">On Hold (Disputes)</p>
+          <h3 class="stat-value text-warning">₹ 12.5 L</h3>
+        </div>
+
+        <div class="stat-card border-success">
+          <p class="stat-label">Settled (MTD)</p>
+          <h3 class="stat-value text-success">₹ 8.12 Cr</h3>
+        </div>
+
+        <div class="bg-gray-900 p-8 rounded-[2.5rem] shadow-2xl text-white">
+          <p class="text-[10px] uppercase opacity-50 font-black">
+            Platform Reserve
+          </p>
+          <h3 class="text-3xl font-black text-info mt-1">₹ 45.2 L</h3>
+        </div>
+      </section>
+
+      <!-- TABLE -->
+      <section
+        class="bg-white dark:bg-gray-800 rounded-[3rem] shadow-xl overflow-x-auto"
+      >
+        <div
+          class="p-8 border-b border-gray-100 dark:border-gray-700 flex justify-between items-center"
+        >
+          <h4 class="text-xs uppercase font-black opacity-50 tracking-widest">
+            Pending Disbursements
+          </h4>
+          <input
+            placeholder="Search seller / bank"
+            class="bg-gray-50 dark:bg-gray-700 px-5 py-2 rounded-xl text-xs font-bold outline-none"
+          />
+        </div>
+
+        <table class="w-full min-w-[1100px]">
+          <thead class="sticky top-0 bg-gray-50 dark:bg-gray-700">
+            <tr>
+              <th class="th w-12"><input type="checkbox" /></th>
+              <th class="th">Seller & Bank</th>
+              <th class="th">Cycle</th>
+              <th class="th text-center">Gross</th>
+              <th class="th text-right">Net</th>
+              <th class="th text-center">Status</th>
+            </tr>
+          </thead>
+
+          <tbody class="divide-y divide-gray-100 dark:divide-gray-700">
+            <tr
+              class="group hover:bg-gray-50 dark:hover:bg-gray-700 transition"
+              data-payout-id="PAY-8829"
+            >
+              <td class="td">
+                <input type="checkbox" />
+              </td>
+
+              <td class="td">
+                <div class="flex items-center space-x-4">
+                  <div
+                    class="w-10 h-10 bg-info/10 text-info rounded-xl flex items-center justify-center font-black text-xs"
+                  >
+                    RK
+                  </div>
+                  <div>
+                    <p class="font-black">Radhe Krishna Traders</p>
+                    <p class="text-[9px] opacity-50 uppercase">
+                      HDFC • ** 8829
+                    </p>
+                    <span class="badge-success mt-1">Bank Verified</span>
+                  </div>
+                </div>
+              </td>
+
+              <td class="td">
+                <p class="font-bold text-sm">01 Feb – 07 Feb</p>
+                <span class="badge-info mt-1">T+3 Cycle</span>
+              </td>
+
+              <td class="td text-center">
+                <p class="line-through opacity-50 font-black">₹ 1,45,000</p>
+              </td>
+
+              <td class="td text-right">
+                <p class="text-lg font-black">₹ 1,28,450</p>
+                <span class="badge-danger mt-1">12% Deduction</span>
+              </td>
+
+              <td class="td text-center">
+                <span class="badge-warning">In Review</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+
+    <!-- UTILITIES -->
+    <style>
+      .stat-card {
+        @apply bg-white dark:bg-gray-800 p-8 rounded-[2.5rem] shadow-sm border-b-4;
+      }
+      .stat-label {
+        @apply text-[10px] uppercase font-black opacity-50 tracking-widest;
+      }
+      .stat-value {
+        @apply text-3xl font-black mt-1;
+      }
+
+      .th {
+        @apply px-8 py-5 text-[10px] uppercase tracking-widest font-black opacity-50;
+      }
+      .td {
+        @apply px-8 py-7;
+      }
+
+      .badge-success {
+        @apply block w-fit text-[9px] uppercase font-black text-success;
+      }
+      .badge-warning {
+        @apply block w-fit text-[9px] uppercase font-black text-warning;
+      }
+      .badge-danger {
+        @apply block w-fit text-[9px] uppercase font-black text-danger;
+      }
+      .badge-info {
+        @apply block w-fit text-[9px] uppercase font-black text-info;
+      }
+
+      .btn-primary {
+        @apply bg-info text-white px-8 py-3 rounded-2xl font-black text-xs uppercase tracking-widest shadow hover:scale-105 transition;
+      }
+    </style>
+  </body>
+</html>

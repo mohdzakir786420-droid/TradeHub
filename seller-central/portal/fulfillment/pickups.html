@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TradeHub | Manage Pickups</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+  </head>
+
+  <body class="bg-[#f8fafc] min-h-screen">
+    <main class="max-w-7xl mx-auto p-8">
+      <!-- HEADER -->
+      <div class="flex justify-between items-center mb-10">
+        <div>
+          <h2 class="text-3xl font-black text-gray-900">Pickup Scheduler</h2>
+          <p class="text-sm text-gray-500">Coordinate courier rider pickups</p>
+        </div>
+        <button
+          onclick="requestBulk()"
+          class="bg-gray-900 text-white px-8 py-3 rounded-2xl font-bold shadow-xl hover:bg-black"
+        >
+          Request Bulk Pickup
+        </button>
+      </div>
+
+      <!-- ACTIVE PICKUPS -->
+      <div
+        id="pickupCards"
+        class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-10"
+      ></div>
+
+      <!-- HISTORY -->
+      <div class="bg-white rounded-[2.5rem] shadow-sm border overflow-hidden">
+        <div class="px-8 py-6 border-b bg-gray-50/30">
+          <h4 class="font-black text-xs uppercase tracking-widest">
+            Pickup History & Missed Attempts
+          </h4>
+        </div>
+
+        <table class="w-full text-left">
+          <thead class="border-b">
+            <tr>
+              <th class="th">Date</th>
+              <th class="th">Partner</th>
+              <th class="th">Manifest ID</th>
+              <th class="th">Status</th>
+              <th class="th text-center">Action</th>
+            </tr>
+          </thead>
+          <tbody id="historyTable" class="divide-y"></tbody>
+        </table>
+      </div>
+    </main>
+
+    <script>
+      /* ===============================
+   DATA (API READY)
+================================ */
+      const activePickups = [
+        {
+          partner: "Delhivery Express",
+          slot: "02:00 PM - 04:00 PM",
+          status: "confirmed",
+          rider: "Amit Kumar",
+          phone: "919876543210",
+        },
+        {
+          partner: "BlueDart Premium",
+          slot: "TBD",
+          status: "awaiting",
+        },
+      ];
+
+      const history = [
+        {
+          date: "09 Feb, 2026",
+          partner: "XpressBees",
+          manifest: "#MNF-XB-7721",
+          status: "missed",
+        },
+      ];
+
+      /* ===============================
+   RENDER PICKUPS
+================================ */
+      const cardBox = document.getElementById("pickupCards");
+
+      function renderPickups() {
+        cardBox.innerHTML = "";
+        activePickups.forEach((p) => {
+          cardBox.innerHTML += `
+    <div class="bg-white p-8 rounded-[2.5rem] shadow border ${p.status === "awaiting" ? "opacity-70" : ""}">
+      <div class="flex justify-between mb-6">
+        <div class="w-12 h-12 rounded-2xl flex items-center justify-center
+        ${p.status === "confirmed" ? "bg-blue-50 text-blue-600" : "bg-gray-50 text-gray-400"}">
+          <i class="fa fa-truck"></i>
+        </div>
+        <span class="badge ${p.status}">
+          ${p.status.replace("-", " ")}
+        </span>
+      </div>
+
+      <h4 class="font-black text-lg">${p.partner}</h4>
+      <p class="text-[10px] uppercase text-gray-400 mt-1">
+        Slot: ${p.slot}
+      </p>
+
+      ${
+        p.rider
+          ? `
+      <div class="mt-8 pt-6 border-t flex justify-between items-center">
+        <div>
+          <p class="text-[9px] uppercase text-gray-400 font-black">Rider</p>
+          <p class="text-xs font-bold">${p.rider}</p>
+        </div>
+        <a href="tel:+${p.phone}"
+          class="w-10 h-10 bg-gray-50 rounded-xl flex items-center justify-center hover:text-blue-600">
+          <i class="fa fa-phone"></i>
+        </a>
+      </div>`
+          : `<p class="mt-6 text-xs text-orange-500 italic font-bold">
+        Generate manifest to schedule pickup
+      </p>`
+      }
+    </div>`;
+        });
+      }
+
+      /* ===============================
+   HISTORY
+================================ */
+      const table = document.getElementById("historyTable");
+
+      function renderHistory() {
+        history.forEach((h) => {
+          table.innerHTML += `
+    <tr class="hover:bg-red-50/10">
+      <td class="td">${h.date}</td>
+      <td class="td font-black">${h.partner}</td>
+      <td class="td font-mono text-blue-500">${h.manifest}</td>
+      <td class="td">
+        <span class="px-3 py-1 bg-red-100 text-red-600 rounded-full text-[9px] font-black uppercase">
+          Pickup Missed
+        </span>
+      </td>
+      <td class="td text-center">
+        <button onclick="alert('Reschedule Requested')"
+          class="text-blue-600 font-black text-[10px] uppercase hover:underline">
+          Reschedule
+        </button>
+      </td>
+    </tr>`;
+        });
+      }
+
+      /* ===============================
+   ACTIONS
+================================ */
+      function requestBulk() {
+        alert("Bulk pickup request sent to couriers 🚚");
+      }
+
+      /* INIT */
+      renderPickups();
+      renderHistory();
+    </script>
+
+    <style>
+      .th {
+        padding: 1.25rem 2rem;
+        font-size: 10px;
+        font-weight: 900;
+        text-transform: uppercase;
+        color: #9ca3af;
+      }
+      .td {
+        padding: 1.5rem 2rem;
+        font-size: 12px;
+        font-weight: 700;
+        color: #4b5563;
+      }
+      .badge {
+        padding: 0.25rem 0.75rem;
+        font-size: 9px;
+        font-weight: 900;
+        text-transform: uppercase;
+        border-radius: 999px;
+      }
+      .badge.confirmed {
+        background: #dcfce7;
+        color: #15803d;
+      }
+      .badge.awaiting {
+        background: #ffedd5;
+        color: #c2410c;
+      }
+    </style>
+  </body>
+</html>

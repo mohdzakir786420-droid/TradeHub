@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TradeHub | Add Product</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+
+    <!-- TradeHub Core Services -->
+    <script src="/services/api-client.js"></script>
+    <script src="/services/catalog.service.js"></script>
+  </head>
+
+  <body class="bg-[#f4f7fe] min-h-screen pb-20">
+    <header
+      class="bg-white border-b sticky top-0 z-30 px-8 py-4 flex justify-between items-center shadow-sm"
+    >
+      <div class="flex items-center">
+        <a
+          href="../../home/index.html"
+          class="mr-4 text-gray-400 hover:text-gray-600"
+        >
+          <i class="fa fa-arrow-left"></i>
+        </a>
+        <h1 class="text-xl font-bold text-gray-800">Add New Listing</h1>
+      </div>
+
+      <button
+        id="publishBtn"
+        class="px-6 py-2 rounded-xl bg-[#2874f0] text-white font-bold shadow-lg hover:bg-blue-700 transition-all"
+      >
+        Publish Product
+      </button>
+    </header>
+
+    <main class="max-w-5xl mx-auto mt-10 px-4">
+      <form id="addProductForm" class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <!-- LEFT -->
+        <div class="space-y-6">
+          <!-- Condition -->
+          <div class="bg-white p-6 rounded-3xl shadow-sm border">
+            <label
+              class="text-[10px] font-black text-gray-400 uppercase tracking-widest block mb-4"
+            >
+              Product Condition
+            </label>
+
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" id="btnNew" class="condition-btn active">
+                New
+              </button>
+              <button type="button" id="btnRefurb" class="condition-btn">
+                Refurbished
+              </button>
+            </div>
+          </div>
+
+          <!-- Images (UI Ready) -->
+          <div class="bg-white p-6 rounded-3xl shadow-sm border">
+            <label
+              class="text-[10px] font-black text-gray-400 uppercase tracking-widest block mb-4"
+            >
+              Product Images
+            </label>
+
+            <div
+              class="border-2 border-dashed rounded-2xl p-8 text-center text-gray-400"
+            >
+              <i class="fa fa-camera text-2xl mb-2"></i>
+              <p class="text-[11px] font-bold">Image upload coming soon</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT -->
+        <div class="lg:col-span-2 space-y-6">
+          <div class="bg-white p-8 rounded-3xl shadow-sm border space-y-6">
+            <div>
+              <label class="label">Product Title</label>
+              <input
+                id="title"
+                required
+                class="input"
+                placeholder="iPhone 15 Pro Max - 256GB"
+              />
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+              <div>
+                <label class="label">Category</label>
+                <select id="category" class="input">
+                  <option value="Electronics">Electronics</option>
+                  <option value="Smartphones">Smartphones</option>
+                  <option value="Laptops">Laptops</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="label">Base Price (₹)</label>
+                <input
+                  id="price"
+                  type="number"
+                  required
+                  class="input"
+                  placeholder="0"
+                />
+              </div>
+            </div>
+
+            <!-- Refurbished -->
+            <div id="refurbFields" class="hidden border-t pt-6 space-y-4">
+              <h4 class="text-sm font-black text-blue-600 uppercase">
+                Refurbishment Details
+              </h4>
+
+              <select id="grade" class="input bg-blue-50">
+                <option>Grade A+</option>
+                <option>Grade A</option>
+                <option>Grade B</option>
+              </select>
+
+              <input
+                id="warranty"
+                class="input bg-blue-50"
+                placeholder="Warranty Period"
+              />
+            </div>
+
+            <div class="grid grid-cols-2 gap-4 border-t pt-6">
+              <input
+                id="stock"
+                type="number"
+                class="input"
+                placeholder="Initial Stock"
+              />
+              <input id="sku" class="input font-mono" placeholder="SKU Code" />
+            </div>
+          </div>
+        </div>
+      </form>
+    </main>
+
+    <script>
+      /* =====================
+   UI HELPERS
+===================== */
+      const $$ = (id) => document.getElementById(id);
+      let condition = "NEW";
+
+      function setCondition(type) {
+        condition = type;
+        $$("btnNew").classList.toggle("active", type === "NEW");
+        $$("btnRefurb").classList.toggle("active", type === "REFURBISHED");
+        $$("refurbFields").classList.toggle("hidden", type !== "REFURBISHED");
+      }
+
+      $$("btnNew").onclick = () => setCondition("NEW");
+      $$("btnRefurb").onclick = () => setCondition("REFURBISHED");
+
+      /* =====================
+   SUBMIT LOGIC
+===================== */
+      $$("publishBtn").addEventListener("click", async () => {
+        try {
+          const payload = {
+            title: $$("title").value.trim(),
+            category: $$("category").value,
+            price: Number($$("price").value),
+            stock: Number($$("stock").value || 0),
+            sku: $$("sku").value,
+            condition,
+            grade: $$("grade")?.value || null,
+            warranty: $$("warranty")?.value || null,
+          };
+
+          if (!payload.title || !payload.price) {
+            alert("Please fill required fields");
+            return;
+          }
+
+          $$("publishBtn").innerText = "Publishing...";
+          $$("publishBtn").disabled = true;
+
+          await catalogService.createProduct(payload);
+
+          alert("✅ Product published successfully");
+          window.location.href = "../products/list.html";
+        } catch (err) {
+          console.error(err);
+          alert("❌ Failed to publish product");
+        } finally {
+          $$("publishBtn").innerText = "Publish Product";
+          $$("publishBtn").disabled = false;
+        }
+      });
+    </script>
+
+    <style>
+      .input {
+        width: 100%;
+        padding: 12px;
+        border-radius: 12px;
+        background: #f9fafb;
+        border: 2px solid transparent;
+        font-weight: 600;
+      }
+      .input:focus {
+        border-color: #2874f0;
+        outline: none;
+      }
+
+      .label {
+        font-size: 10px;
+        font-weight: 900;
+        text-transform: uppercase;
+        color: #9ca3af;
+      }
+
+      .condition-btn {
+        padding: 12px;
+        border-radius: 16px;
+        border: 2px solid #e5e7eb;
+        font-weight: 800;
+      }
+      .condition-btn.active {
+        background: #eff6ff;
+        border-color: #2563eb;
+        color: #2563eb;
+      }
+    </style>
+  </body>
+</html>

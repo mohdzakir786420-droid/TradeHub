@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TradeHub | Settlements</title>
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+
+    <!-- Tailwind Extend -->
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              success: "#16a34a",
+              pending: "#f59e0b",
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+
+  <body class="bg-[#f8fafc] min-h-screen text-gray-800">
+    <main class="max-w-7xl mx-auto px-4 sm:px-8 py-10">
+      <!-- HEADER -->
+      <header class="mb-12">
+        <h1 class="text-3xl font-black tracking-tight">Payout Settlements</h1>
+        <p class="text-sm text-gray-500 font-medium italic">
+          Track money transferred from TradeHub to your registered bank account
+        </p>
+      </header>
+
+      <!-- SUMMARY CARDS -->
+      <section class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+        <!-- NEXT PAYOUT -->
+        <div
+          class="bg-gray-900 rounded-[2.5rem] p-10 text-white shadow-2xl shadow-blue-200 relative overflow-hidden"
+        >
+          <p
+            class="text-[10px] font-black uppercase tracking-[0.25em] opacity-60 mb-4"
+          >
+            Estimated Next Payout
+          </p>
+
+          <h2 class="text-5xl font-black mb-6">₹ 85,420</h2>
+
+          <div
+            class="flex items-center space-x-2 text-blue-400 font-bold text-sm"
+          >
+            <i class="fa fa-clock"></i>
+            <span>Scheduled for 12 Feb, 2026</span>
+          </div>
+
+          <!-- Decorative -->
+          <div
+            class="absolute -top-10 -right-10 w-40 h-40 bg-blue-500/10 rounded-full"
+          ></div>
+        </div>
+
+        <!-- BANK INFO -->
+        <div
+          class="bg-white rounded-[2.5rem] p-10 border border-gray-100 shadow-sm flex flex-col justify-between"
+        >
+          <div>
+            <p
+              class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-4"
+            >
+              Primary Bank Account
+            </p>
+
+            <div class="flex items-center space-x-4">
+              <div
+                class="w-12 h-12 bg-gray-50 rounded-xl flex items-center justify-center text-gray-400"
+              >
+                <i class="fa fa-university text-xl"></i>
+              </div>
+
+              <div>
+                <p class="font-black text-gray-800">State Bank of India</p>
+                <p class="text-xs font-mono text-gray-400">XXXX XXXX 4401</p>
+              </div>
+            </div>
+          </div>
+
+          <button
+            class="mt-8 text-blue-600 text-xs font-black uppercase tracking-widest hover:underline"
+          >
+            Manage Bank Details
+          </button>
+        </div>
+      </section>
+
+      <!-- SETTLEMENT TABLE -->
+      <section
+        class="bg-white rounded-[2.5rem] shadow-sm border border-gray-100 overflow-hidden"
+      >
+        <div class="overflow-x-auto">
+          <table class="min-w-full text-left">
+            <thead class="bg-gray-50 border-b border-gray-100">
+              <tr>
+                <th
+                  class="px-6 py-4 text-[10px] font-black uppercase tracking-widest text-gray-400"
+                >
+                  Settlement ID
+                </th>
+                <th
+                  class="px-6 py-4 text-[10px] font-black uppercase tracking-widest text-gray-400"
+                >
+                  Cycle Date
+                </th>
+                <th
+                  class="px-6 py-4 text-[10px] font-black uppercase tracking-widest text-gray-400"
+                >
+                  Net Amount
+                </th>
+                <th
+                  class="px-6 py-4 text-[10px] font-black uppercase tracking-widest text-gray-400"
+                >
+                  Status
+                </th>
+              </tr>
+            </thead>
+
+            <tbody class="divide-y divide-gray-50 text-sm font-medium">
+              <!-- ROW -->
+              <tr class="hover:bg-green-50/20 transition">
+                <td class="px-6 py-5 font-mono text-xs font-bold text-blue-600">
+                  #STL-002931
+                </td>
+
+                <td class="px-6 py-5 font-bold text-gray-700">
+                  01 Feb – 07 Feb
+                </td>
+
+                <td class="px-6 py-5 font-black text-gray-900">₹ 1,42,500</td>
+
+                <td class="px-6 py-5">
+                  <span
+                    class="px-3 py-1 rounded-full text-[10px] font-black uppercase bg-green-100 text-success"
+                    data-status="settled"
+                  >
+                    Settled
+                  </span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

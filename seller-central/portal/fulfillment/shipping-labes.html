@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TradeHub | Shipping Labels</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+  </head>
+
+  <body class="bg-[#f8fafc] min-h-screen">
+    <main class="max-w-7xl mx-auto p-8">
+      <div
+        class="flex flex-col md:flex-row justify-between items-start md:items-center mb-10 gap-6"
+      >
+        <div>
+          <h2 class="text-3xl font-black text-gray-900">Shipping Labels</h2>
+          <p class="text-sm text-gray-500 font-medium">
+            Generate and print labels for accepted orders.
+          </p>
+        </div>
+
+        <div class="flex space-x-3">
+          <button
+            class="bg-white border-2 border-gray-100 px-6 py-2.5 rounded-2xl font-bold text-gray-600 text-xs uppercase"
+          >
+            Label Settings
+          </button>
+          <button
+            id="bulkBtn"
+            class="bg-[#2874f0] text-white px-8 py-2.5 rounded-2xl font-black text-sm shadow-xl"
+          >
+            Bulk Print Selected (0)
+          </button>
+        </div>
+      </div>
+
+      <div
+        class="bg-white rounded-[2.5rem] shadow-sm border border-gray-100 overflow-hidden"
+      >
+        <div
+          class="px-8 py-6 border-b bg-gray-50/30 flex justify-between items-center"
+        >
+          <h4
+            class="font-black text-gray-800 uppercase tracking-widest text-xs"
+          >
+            Ready for Label Generation
+          </h4>
+
+          <label class="flex items-center space-x-2 cursor-pointer">
+            <input id="selectAll" type="checkbox" class="w-4 h-4" />
+            <span class="text-[10px] font-black text-gray-400 uppercase"
+              >Select All</span
+            >
+          </label>
+        </div>
+
+        <table class="w-full text-left">
+          <thead class="border-b">
+            <tr>
+              <th class="px-8 py-5 text-[10px] font-black text-gray-400">
+                Order ID
+              </th>
+              <th class="px-8 py-5 text-[10px] font-black text-gray-400">
+                Courier
+              </th>
+              <th class="px-8 py-5 text-[10px] font-black text-gray-400">
+                Weight
+              </th>
+              <th class="px-8 py-5 text-[10px] font-black text-gray-400">
+                Zone
+              </th>
+              <th
+                class="px-8 py-5 text-[10px] font-black text-gray-400 text-center"
+              >
+                Action
+              </th>
+            </tr>
+          </thead>
+
+          <tbody class="divide-y">
+            <tr class="hover:bg-blue-50/20">
+              <td class="px-8 py-6">
+                <div class="flex items-center space-x-4">
+                  <input type="checkbox" class="orderCheck w-4 h-4" />
+                  <div>
+                    <p class="text-sm font-black">#TH-99281</p>
+                    <p class="text-[9px] text-blue-500 font-bold">
+                      Wholesale Batch
+                    </p>
+                  </div>
+                </div>
+              </td>
+
+              <td class="px-8 py-6 text-xs font-bold">Delhivery Express</td>
+              <td class="px-8 py-6 text-xs font-bold">4.50 KG</td>
+              <td class="px-8 py-6">
+                <span
+                  class="px-3 py-1 bg-gray-100 rounded-lg text-[10px] font-black uppercase"
+                >
+                  Zone B
+                </span>
+              </td>
+
+              <td class="px-8 py-6 text-center">
+                <button
+                  onclick="generateSingle(this)"
+                  class="bg-gray-100 px-4 py-2 rounded-xl text-[10px] font-black uppercase"
+                >
+                  Generate Label
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+
+    <script>
+      const selectAll = document.getElementById("selectAll");
+      const checks = document.querySelectorAll(".orderCheck");
+      const bulkBtn = document.getElementById("bulkBtn");
+
+      function updateCount() {
+        const count = [...checks].filter((c) => c.checked).length;
+        if (bulkBtn) bulkBtn.textContent = `Bulk Print Selected (${count})`;
+      }
+
+      if (selectAll) {
+        selectAll.addEventListener("change", () => {
+          checks.forEach((c) => (c.checked = selectAll.checked));
+          updateCount();
+        });
+      }
+
+      checks.forEach((c) => c.addEventListener("change", updateCount));
+
+      // Initialize count on load
+      updateCount();
+
+      function generateSingle(btn) {
+        btn.textContent = "Label Ready";
+        btn.classList.remove("bg-gray-100");
+        btn.classList.add("bg-green-600", "text-white");
+
+        // mark checkbox for this row and update count
+        try {
+          const row = btn.closest("tr");
+          const cb = row ? row.querySelector(".orderCheck") : null;
+          if (cb) {
+            cb.checked = true;
+            updateCount();
+          }
+        } catch (e) {
+          console.warn("[ShippingLabels] failed to mark checkbox", e);
+        }
+      }
+    </script>
+  </body>
+</html>

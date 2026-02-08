@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TradeHub | Registration</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+  </head>
+
+  <body class="bg-[#f0f2f5] min-h-screen flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-md rounded-2xl shadow-xl overflow-hidden">
+      <!-- Header -->
+      <div class="bg-[#2874f0] p-6 text-center">
+        <h1 class="text-white text-3xl font-extrabold tracking-tight">
+          TradeHub
+        </h1>
+        <p class="text-blue-100 text-sm mt-1 font-medium">
+          Smart Trade for Modern businesses
+        </p>
+      </div>
+
+      <!-- Body -->
+      <div class="p-8">
+        <h2 class="text-xl font-bold text-gray-800 mb-6 text-center">
+          Smart Trade for Modern businesses
+        </h2>
+
+        <!-- FORM -->
+        <form
+          action="otp.html"
+          method="GET"
+          class="space-y-5"
+          onsubmit="return validateForm();"
+        >
+          <!-- ROLE SELECT -->
+          <div class="flex p-1 bg-gray-100 rounded-xl">
+            <button
+              type="button"
+              id="btn-wholesaler"
+              onclick="selectRole('wholesaler')"
+              class="flex-1 py-2 text-sm font-bold rounded-lg bg-white shadow text-[#2874f0] transition-all"
+            >
+              Wholesaler
+            </button>
+
+            <button
+              type="button"
+              id="btn-retailer"
+              onclick="selectRole('retailer')"
+              class="flex-1 py-2 text-sm font-bold rounded-lg text-gray-500 transition-all"
+            >
+              Retailer
+            </button>
+          </div>
+
+          <!-- Hidden role -->
+          <input
+            type="hidden"
+            name="role"
+            id="selected-role"
+            value="wholesaler"
+          />
+
+          <!-- MOBILE NUMBER -->
+          <div class="space-y-1">
+            <label class="text-xs font-bold text-gray-500 uppercase ml-1">
+              Mobile Number
+            </label>
+
+            <div class="relative">
+              <span
+                class="absolute left-4 top-3 text-gray-400 font-bold border-r pr-2"
+              >
+                +91
+              </span>
+
+              <input
+                type="tel"
+                id="mobile"
+                name="mobile"
+                maxlength="10"
+                pattern="[0-9]{10}"
+                placeholder="Enter 10 digit number"
+                required
+                class="w-full pl-16 pr-4 py-3 border-2 border-gray-100 rounded-xl focus:border-[#2874f0] outline-none transition-all text-lg tracking-widest font-semibold"
+              />
+            </div>
+          </div>
+
+          <!-- TERMS -->
+          <p class="text-[11px] text-gray-400 text-center px-4">
+            By procceding, you agree to our
+            <a href="#" class="text-[#2874f0] underline">trems</a>
+            and conditions
+            <a href="#" class="text-[#2874f0] underline">Privacy Policy</a>
+            agree with.
+          </p>
+
+          <!-- SUBMIT -->
+          <button
+            type="submit"
+            class="w-full bg-[#2874f0] text-white py-4 rounded-xl font-bold text-lg hover:bg-blue-700 active:scale-95 transition-all shadow-lg"
+          >
+            Send OTP
+            <i class="fa fa-paper-plane ml-2 text-sm"></i>
+          </button>
+        </form>
+
+        <!-- LOGIN -->
+        <div class="mt-8 text-center">
+          <p class="text-sm text-gray-500 font-medium">
+            Already have an account?
+            <a href="login.html" class="text-[#2874f0] font-bold"> Login </a>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCRIPT -->
+    <script>
+      function selectRole(role) {
+        const wBtn = document.getElementById("btn-wholesaler");
+        const rBtn = document.getElementById("btn-retailer");
+        const roleInput = document.getElementById("selected-role");
+
+        if (role === "wholesaler") {
+          wBtn.classList.add("bg-white", "shadow", "text-[#2874f0]");
+          wBtn.classList.remove("text-gray-500");
+
+          rBtn.classList.remove("bg-white", "shadow", "text-[#2874f0]");
+          rBtn.classList.add("text-gray-500");
+
+          roleInput.value = "wholesaler";
+        } else {
+          rBtn.classList.add("bg-white", "shadow", "text-[#2874f0]");
+          rBtn.classList.remove("text-gray-500");
+
+          wBtn.classList.remove("bg-white", "shadow", "text-[#2874f0]");
+          wBtn.classList.add("text-gray-500");
+
+          roleInput.value = "retailer";
+        }
+      }
+
+      function validateForm() {
+        const mobile = document.getElementById("mobile").value;
+
+        if (!/^[0-9]{10}$/.test(mobile)) {
+          alert("Kripya valid 10 digit mobile number dalein");
+          return false;
+        }
+        return true;
+      }
+    </script>
+  </body>
+</html>

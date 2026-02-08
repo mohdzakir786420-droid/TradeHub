@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TradeHub Admin | Critical Escalations</title>
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+
+    <!-- Reusable Utilities -->
+    <style>
+      .kpi-card {
+        @apply bg-white p-8 rounded-[2.5rem] border shadow-sm;
+      }
+      .kpi-title {
+        @apply text-[10px] font-black uppercase tracking-widest text-gray-400;
+      }
+      .kpi-value {
+        @apply text-3xl font-black mt-2;
+      }
+      .badge {
+        @apply px-3 py-1 rounded-lg text-[9px] font-black uppercase;
+      }
+      .badge-dark {
+        @apply bg-gray-900 text-white;
+      }
+      .danger-btn {
+        @apply bg-red-600 text-white px-5 py-2 rounded-xl text-[9px] font-black uppercase shadow-lg shadow-red-100 hover:scale-105 transition;
+      }
+    </style>
+  </head>
+
+  <body class="bg-[#fff9f9] min-h-screen pb-24">
+    <main class="max-w-[1600px] mx-auto p-10">
+      <!-- HEADER -->
+      <header class="mb-12 flex justify-between items-start">
+        <div>
+          <h1 class="text-3xl font-black text-gray-900 tracking-tight italic">
+            Critical <span class="text-orange-600">Escalations</span>
+          </h1>
+          <p class="text-sm text-gray-500 font-medium mt-1 max-w-xl">
+            High-priority tickets requiring immediate senior management
+            intervention.
+          </p>
+        </div>
+
+        <div
+          class="bg-red-600 text-white px-6 py-3 rounded-2xl font-black text-[10px] uppercase tracking-widest shadow-lg animate-pulse"
+        >
+          <i class="fa-solid fa-bolt mr-2"></i> 05 SLA Breached
+        </div>
+      </header>
+
+      <!-- KPI GRID -->
+      <section class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-14">
+        <div class="kpi-card border-red-100">
+          <p class="kpi-title">Active Escalations</p>
+          <h3 class="kpi-value text-red-600">12</h3>
+        </div>
+
+        <div class="kpi-card border-gray-100">
+          <p class="kpi-title">Avg Ageing</p>
+          <h3 class="kpi-value text-gray-800">
+            48 <span class="text-xs opacity-50">Hrs</span>
+          </h3>
+        </div>
+
+        <div class="kpi-card border-gray-100">
+          <p class="kpi-title">Resolution Rate</p>
+          <h3 class="kpi-value text-green-600">92%</h3>
+        </div>
+
+        <div class="bg-orange-500 p-8 rounded-[2.5rem] shadow-2xl text-white">
+          <p
+            class="text-[10px] font-black uppercase tracking-widest opacity-60"
+          >
+            High Value Impact
+          </p>
+          <h3 class="text-3xl font-black italic mt-2">₹4.5 L</h3>
+        </div>
+      </section>
+
+      <!-- ESCALATION TABLE -->
+      <section
+        class="bg-white rounded-[3rem] shadow-xl border border-red-50 overflow-hidden"
+      >
+        <div
+          class="p-8 border-b border-gray-100 bg-red-50/30 flex justify-between items-center"
+        >
+          <h4
+            class="text-xs font-black uppercase tracking-widest italic text-red-600"
+          >
+            Urgent Action Required
+          </h4>
+        </div>
+
+        <table class="w-full text-left">
+          <thead class="bg-gray-50/60">
+            <tr>
+              <th
+                class="px-10 py-6 text-[10px] font-black uppercase tracking-widest text-gray-400"
+              >
+                Ticket Info
+              </th>
+              <th
+                class="px-10 py-6 text-[10px] font-black uppercase tracking-widest text-gray-400"
+              >
+                Escalation Source
+              </th>
+              <th
+                class="px-10 py-6 text-[10px] font-black uppercase tracking-widest text-gray-400"
+              >
+                Ageing
+              </th>
+              <th
+                class="px-10 py-6 text-[10px] font-black uppercase tracking-widest text-gray-400 text-center"
+              >
+                Stakeholder Risk
+              </th>
+              <th
+                class="px-10 py-6 text-[10px] font-black uppercase tracking-widest text-gray-400 text-right"
+              >
+                Action
+              </th>
+            </tr>
+          </thead>
+
+          <tbody class="divide-y divide-gray-50">
+            <tr class="group hover:bg-red-50/10 transition">
+              <td class="px-10 py-8">
+                <p class="text-sm font-black text-gray-800">#ESC-1102</p>
+                <p class="text-[10px] font-bold uppercase text-red-500 mt-1">
+                  Payment Stuck – ₹1.2L
+                </p>
+              </td>
+
+              <td class="px-10 py-8">
+                <span class="badge badge-dark">Platinum Seller</span>
+              </td>
+
+              <td class="px-10 py-8">
+                <p class="text-sm font-black text-orange-600">72 Hours</p>
+                <div
+                  class="w-24 h-1 bg-gray-100 rounded-full mt-2 overflow-hidden"
+                >
+                  <div class="h-full bg-red-600 w-[85%]"></div>
+                </div>
+              </td>
+
+              <td class="px-10 py-8 text-center">
+                <span class="text-[10px] font-black uppercase text-gray-400">
+                  High Churn Risk
+                </span>
+              </td>
+
+              <td class="px-10 py-8 text-right">
+                <button class="danger-btn">Take Over Case</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+  </body>
+</html>

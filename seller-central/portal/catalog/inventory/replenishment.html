@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TradeHub | Replenishment Planner</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+  </head>
+  <body class="bg-[#f8fafc] min-h-screen">
+    <main class="max-w-7xl mx-auto p-8">
+      <div
+        class="flex flex-col md:flex-row justify-between items-start md:items-center mb-10 gap-4"
+      >
+        <div>
+          <h2 class="text-3xl font-black text-gray-900 tracking-tight">
+            Stock Replenishment
+          </h2>
+          <p class="text-sm text-gray-500 font-medium">
+            Smart planning for your next purchase batch based on demand.
+          </p>
+        </div>
+        <div class="flex space-x-3">
+          <button
+            class="bg-blue-50 text-blue-600 px-6 py-2.5 rounded-2xl font-bold text-sm hover:bg-blue-100 transition-all"
+          >
+            Create Purchase Order
+          </button>
+          <button
+            class="bg-gray-900 text-white px-6 py-2.5 rounded-2xl font-bold text-sm shadow-xl hover:bg-black transition-all"
+          >
+            Finalize Stock Plan
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+        <div
+          class="bg-white p-6 rounded-[2rem] shadow-sm border border-gray-100"
+        >
+          <p
+            class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1"
+          >
+            Items to Reorder
+          </p>
+          <h3 class="text-2xl font-black text-gray-800">18</h3>
+        </div>
+        <div
+          class="bg-white p-6 rounded-[2rem] shadow-sm border border-gray-100"
+        >
+          <p
+            class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1"
+          >
+            Est. Lead Time
+          </p>
+          <h3 class="text-2xl font-black text-gray-800">5-7 Days</h3>
+        </div>
+        <div
+          class="bg-white p-6 rounded-[2rem] shadow-sm border border-gray-100"
+        >
+          <p
+            class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1"
+          >
+            Recommended Qty
+          </p>
+          <h3 class="text-2xl font-black text-blue-600">850 Units</h3>
+        </div>
+        <div
+          class="bg-white p-6 rounded-[2rem] shadow-sm border border-gray-100"
+        >
+          <p
+            class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1"
+          >
+            Investment Needed
+          </p>
+          <h3 class="text-2xl font-black text-gray-800">₹ 4.2L</h3>
+        </div>
+      </div>
+
+      <div
+        class="bg-white rounded-[2.5rem] shadow-sm border border-gray-100 overflow-hidden"
+      >
+        <table class="w-full text-left">
+          <thead class="bg-gray-50/50 border-b border-gray-100">
+            <tr>
+              <th
+                class="px-8 py-5 text-[10px] font-black text-gray-400 uppercase tracking-widest"
+              >
+                Product SKU
+              </th>
+              <th
+                class="px-8 py-5 text-[10px] font-black text-gray-400 uppercase tracking-widest"
+              >
+                In Stock
+              </th>
+              <th
+                class="px-8 py-5 text-[10px] font-black text-gray-400 uppercase tracking-widest"
+              >
+                Reorder Point
+              </th>
+              <th
+                class="px-8 py-5 text-[10px] font-black text-gray-400 uppercase tracking-widest"
+              >
+                Suggested Order
+              </th>
+              <th
+                class="px-8 py-5 text-[10px] font-black text-gray-400 uppercase tracking-widest text-center"
+              >
+                Urgency
+              </th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-gray-50">
+            <tr class="hover:bg-blue-50/20 transition-all">
+              <td class="px-8 py-6">
+                <p class="text-sm font-black text-gray-800">
+                  Samsung S24 Ultra
+                </p>
+                <p class="text-[9px] font-mono text-gray-400 italic font-bold">
+                  TH-NW-8821
+                </p>
+              </td>
+              <td class="px-8 py-6 font-bold text-gray-600">02 Units</td>
+              <td class="px-8 py-6 font-bold text-gray-600 text-sm">
+                25 Units
+              </td>
+              <td class="px-8 py-6">
+                <input
+                  type="number"
+                  value="50"
+                  class="w-20 px-3 py-2 bg-blue-50 rounded-xl font-black text-blue-700 border-2 border-transparent focus:border-blue-500 outline-none transition-all"
+                />
+              </td>
+              <td class="px-8 py-6 text-center">
+                <span
+                  class="px-3 py-1 bg-red-100 text-red-600 rounded-full text-[9px] font-black uppercase tracking-widest"
+                  >Critical</span
+                >
+              </td>
+            </tr>
+            <tr class="hover:bg-blue-50/20 transition-all">
+              <td class="px-8 py-6">
+                <p class="text-sm font-black text-gray-800">
+                  iPhone 13 (Refurbished)
+                </p>
+                <p class="text-[9px] font-mono text-gray-400 italic font-bold">
+                  TH-RF-1102
+                </p>
+              </td>
+              <td class="px-8 py-6 font-bold text-gray-600">05 Units</td>
+              <td class="px-8 py-6 font-bold text-gray-600 text-sm">
+                10 Units
+              </td>
+              <td class="px-8 py-6">
+                <input
+                  type="number"
+                  value="15"
+                  class="w-20 px-3 py-2 bg-blue-50 rounded-xl font-black text-blue-700 border-2 border-transparent focus:border-blue-500 outline-none transition-all"
+                />
+              </td>
+              <td class="px-8 py-6 text-center">
+                <span
+                  class="px-3 py-1 bg-orange-100 text-orange-600 rounded-full text-[9px] font-black uppercase tracking-widest"
+                  >Moderate</span
+                >
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </body>
+</html>

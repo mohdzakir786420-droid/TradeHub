@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TradeHub | Order Management</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+  </head>
+
+  <body class="bg-[#f8fafc] min-h-screen">
+    <main class="max-w-[1600px] mx-auto p-6 md:p-10">
+      <!-- HEADER -->
+      <header class="flex flex-col md:flex-row justify-between gap-6 mb-10">
+        <div>
+          <h1 class="text-3xl font-black text-gray-900">Order Management</h1>
+          <p class="text-gray-500 font-medium">
+            Fulfill and track your Bharat-wide sales.
+          </p>
+        </div>
+
+        <section class="flex gap-4">
+          <div
+            class="bg-white px-6 py-3 rounded-2xl border shadow-sm flex items-center"
+          >
+            <span
+              class="w-3 h-3 bg-blue-600 rounded-full mr-3 animate-pulse"
+            ></span>
+            <div>
+              <p class="text-[10px] font-black text-gray-400 uppercase">
+                New Orders
+              </p>
+              <p class="text-lg font-black text-gray-800" id="newOrderCount">
+                14
+              </p>
+            </div>
+          </div>
+
+          <div
+            class="bg-white px-6 py-3 rounded-2xl border shadow-sm flex items-center"
+          >
+            <span class="w-3 h-3 bg-orange-500 rounded-full mr-3"></span>
+            <div>
+              <p class="text-[10px] font-black text-gray-400 uppercase">
+                Pending Pickup
+              </p>
+              <p class="text-lg font-black text-gray-800">08</p>
+            </div>
+          </div>
+        </section>
+      </header>
+
+      <!-- FILTER BAR -->
+      <section
+        class="bg-white p-4 rounded-[2rem] border shadow-sm mb-8 flex flex-wrap gap-4"
+      >
+        <div class="relative flex-1 min-w-[260px]">
+          <i class="fa fa-search absolute left-4 top-3.5 text-gray-300"></i>
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="Search Order ID, Buyer Name, or SKU"
+            class="w-full pl-12 pr-4 py-3 bg-gray-50 rounded-2xl outline-none border-2 focus:border-blue-500 font-semibold"
+          />
+        </div>
+
+        <select
+          id="statusFilter"
+          class="px-6 py-3 bg-gray-50 rounded-2xl font-bold"
+        >
+          <option value="">All Status</option>
+          <option value="NEW">New</option>
+          <option value="PROCESSING">Processing</option>
+          <option value="SHIPPED">Shipped</option>
+        </select>
+
+        <select
+          id="typeFilter"
+          class="px-6 py-3 bg-gray-50 rounded-2xl font-bold"
+        >
+          <option value="">All Types</option>
+          <option value="WHOLESALE">Wholesale</option>
+          <option value="RETAIL">Retail</option>
+        </select>
+
+        <button class="bg-gray-900 text-white px-8 py-3 rounded-2xl font-bold">
+          Apply Filters
+        </button>
+      </section>
+
+      <!-- BULK ACTIONS -->
+      <div class="flex justify-between px-4 mb-4">
+        <label class="flex items-center gap-2 text-sm font-bold text-gray-500">
+          <input id="selectAll" type="checkbox" class="w-5 h-5" />
+          Select All
+        </label>
+
+        <div class="flex gap-3 text-[11px] font-black uppercase text-gray-400">
+          <button data-bulk="print">Bulk Print Labels</button>
+          <span>|</span>
+          <button data-bulk="ship">Bulk Mark Shipped</button>
+        </div>
+      </div>
+
+      <!-- TABLE -->
+      <section
+        class="bg-white rounded-[2.5rem] border shadow-sm overflow-hidden"
+      >
+        <table class="w-full">
+          <thead class="bg-gray-50 border-b">
+            <tr>
+              <th scope="col" class="px-8 py-5 text-[10px] uppercase">Order</th>
+              <th scope="col" class="px-8 py-5 text-[10px] uppercase">
+                Product
+              </th>
+              <th scope="col" class="px-8 py-5 text-[10px] uppercase">Qty</th>
+              <th scope="col" class="px-8 py-5 text-[10px] uppercase">
+                Payout
+              </th>
+              <th scope="col" class="px-8 py-5 text-[10px] uppercase">
+                Status
+              </th>
+              <th
+                scope="col"
+                class="px-8 py-5 text-[10px] uppercase text-center"
+              >
+                Action
+              </th>
+            </tr>
+          </thead>
+
+          <tbody id="orderTable">
+            <!-- ORDER ROW -->
+            <tr
+              data-order-id="TH-99281"
+              data-status="NEW"
+              class="hover:bg-blue-50/20"
+            >
+              <td class="px-8 py-6">
+                <div class="flex items-center gap-3">
+                  <input type="checkbox" class="orderCheckbox w-4 h-4" />
+                  <div>
+                    <p class="font-black">#TH-99281</p>
+                    <p class="text-[10px] text-gray-400 uppercase">
+                      10 Feb, 02:30 PM
+                    </p>
+                  </div>
+                </div>
+              </td>
+
+              <td class="px-8 py-6">
+                <p class="font-bold">Samsung S24 Ultra</p>
+                <span class="text-[9px] font-black text-green-600 uppercase"
+                  >Brand New</span
+                >
+              </td>
+
+              <td class="px-8 py-6 font-black">
+                12 Units<br /><span class="text-[9px] text-blue-500"
+                  >Wholesale</span
+                >
+              </td>
+              <td class="px-8 py-6 font-black">₹ 14,99,988</td>
+
+              <td class="px-8 py-6">
+                <span
+                  class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-[10px] font-black uppercase"
+                  >New</span
+                >
+              </td>
+
+              <td class="px-8 py-6 text-center">
+                <button
+                  data-action="accept"
+                  data-order="TH-99281"
+                  class="bg-[#2874f0] text-white px-4 py-2 rounded-xl text-xs font-black"
+                >
+                  ACCEPT
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+
+    <!-- SERVICES -->
+    <script src="/services/api-client.js"></script>
+    <script src="/services/inventory.service.js"></script>
+
+    <script>
+      /* ======================
+         ORDERS CONTROLLER
+      ====================== */
+
+      let orders = [];
+      let filteredOrders = [];
+
+      // Load orders on page init
+      async function loadOrders() {
+        try {
+          // Mock data - replace with API call when ready
+          orders = [
+            {
+              id: "TH-99281",
+              product: "Samsung S24 Ultra",
+              qty: 12,
+              payout: 1499988,
+              status: "NEW",
+              type: "WHOLESALE",
+              date: "10 Feb, 02:30 PM",
+              condition: "Brand New",
+            },
+          ];
+          filterOrders();
+        } catch (err) {
+          console.error("Failed to load orders:", err);
+          alert("Unable to load orders");
+        }
+      }
+
+      function filterOrders() {
+        const status = document.getElementById("statusFilter").value;
+        const type = document.getElementById("typeFilter").value;
+        const search = document
+          .getElementById("searchInput")
+          .value.toLowerCase();
+
+        filteredOrders = orders.filter((order) => {
+          const matchStatus = !status || order.status === status;
+          const matchType = !type || order.type === type;
+          const matchSearch =
+            !search ||
+            order.id.toLowerCase().includes(search) ||
+            order.product.toLowerCase().includes(search);
+
+          return matchStatus && matchType && matchSearch;
+        });
+
+        renderOrders(filteredOrders);
+      }
+
+      function renderOrders(data) {
+        const table = document.getElementById("orderTable");
+        table.innerHTML = "";
+
+        data.forEach((order) => {
+          const statusColor =
+            {
+              NEW: "bg-blue-100 text-blue-700",
+              PROCESSING: "bg-yellow-100 text-yellow-700",
+              SHIPPED: "bg-green-100 text-green-700",
+            }[order.status] || "bg-gray-100 text-gray-700";
+
+          table.innerHTML += `
+            <tr data-order-id="${order.id}" data-status="${order.status}" class="hover:bg-blue-50/20">
+              <td class="px-8 py-6">
+                <div class="flex items-center gap-3">
+                  <input type="checkbox" class="orderCheckbox w-4 h-4" />
+                  <div>
+                    <p class="font-black">#${order.id}</p>
+                    <p class="text-[10px] text-gray-400 uppercase">${order.date}</p>
+                  </div>
+                </div>
+              </td>
+              <td class="px-8 py-6">
+                <p class="font-bold">${order.product}</p>
+                <span class="text-[9px] font-black text-green-600 uppercase">${order.condition}</span>
+              </td>
+              <td class="px-8 py-6 font-black">
+                ${order.qty} Units<br />
+                <span class="text-[9px] text-blue-500">${order.type}</span>
+              </td>
+              <td class="px-8 py-6 font-black">₹ ${order.payout.toLocaleString("en-IN")}</td>
+              <td class="px-8 py-6">
+                <span class="px-3 py-1 ${statusColor} rounded-full text-[10px] font-black uppercase">${order.status}</span>
+              </td>
+              <td class="px-8 py-6 text-center">
+                <button data-action="accept" data-order="${order.id}" class="bg-[#2874f0] text-white px-4 py-2 rounded-xl text-xs font-black">ACCEPT</button>
+              </td>
+            </tr>
+          `;
+        });
+      }
+
+      // Event listeners
+      document
+        .getElementById("statusFilter")
+        ?.addEventListener("change", filterOrders);
+      document
+        .getElementById("typeFilter")
+        ?.addEventListener("change", filterOrders);
+      document
+        .getElementById("searchInput")
+        ?.addEventListener("input", filterOrders);
+
+      // Bulk actions
+      document.getElementById("selectAll")?.addEventListener("change", (e) => {
+        document.querySelectorAll(".orderCheckbox").forEach((cb) => {
+          cb.checked = e.target.checked;
+        });
+      });
+
+      document.addEventListener("click", (e) => {
+        if (e.target.getAttribute("data-action") === "accept") {
+          const orderId = e.target.getAttribute("data-order");
+          console.log("Accept order:", orderId);
+          alert(`Order ${orderId} accepted!`);
+        }
+      });
+
+      // Init
+      loadOrders();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TradeHub Security | Two-Factor Authentication</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              brand: "#3b82f6",
+              danger: "#ef4444",
+              dark: "#020617",
+            },
+          },
+        },
+      };
+    </script>
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+  </head>
+
+  <body class="bg-[#0f172a] text-slate-200 min-h-screen pb-20 font-sans">
+    <main class="max-w-4xl mx-auto p-10">
+      <!-- HEADER -->
+      <header class="flex items-center gap-6 mb-12">
+        <div class="icon-xl text-brand">
+          <i class="fa fa-shield-lock"></i>
+        </div>
+        <div>
+          <h1 class="text-3xl font-black italic text-white tracking-tight">
+            Security <span class="text-brand">Vault</span>
+          </h1>
+          <p class="text-sm text-slate-400">
+            Strengthen your account with multi-layer authentication.
+          </p>
+        </div>
+      </header>
+
+      <!-- STATUS -->
+      <section
+        data-2fa-status="partial"
+        class="card flex justify-between items-center mb-12"
+      >
+        <div>
+          <p class="label">Current Status</p>
+          <h2 class="status-warning">Two-Factor · Partially Configured</h2>
+        </div>
+
+        <button aria-label="Toggle 2FA" class="toggle disabled">
+          <span></span>
+        </button>
+      </section>
+
+      <!-- AUTHENTICATOR -->
+      <section data-method="authenticator" class="glass-card">
+        <div class="flex justify-between items-start mb-10">
+          <div class="flex items-center gap-4">
+            <div class="icon-md text-indigo-400">
+              <i class="fa fa-mobile-screen"></i>
+            </div>
+            <div>
+              <h3 class="card-title">Authenticator App</h3>
+              <p class="card-desc">
+                Time-based codes using Google or Microsoft Authenticator.
+              </p>
+            </div>
+          </div>
+
+          <button class="btn-primary">Setup App</button>
+        </div>
+
+        <div class="qr-box">
+          <!-- BACKEND WILL INJECT QR -->
+          <div class="qr-placeholder">QR</div>
+        </div>
+
+        <p class="hint-text">Scan with your authenticator app</p>
+      </section>
+
+      <!-- BACKUP METHODS -->
+      <section class="grid md:grid-cols-2 gap-8 mt-12">
+        <article data-method="sms" class="mini-card border-brand">
+          <div class="mini-header">
+            <i class="fa fa-comment-sms text-brand"></i>
+            <h4>SMS Backup</h4>
+          </div>
+          <p class="mini-desc">
+            One-time codes to registered number ending ··8829
+          </p>
+          <button class="link-brand">Update Phone</button>
+        </article>
+
+        <article data-method="recovery" class="mini-card border-orange">
+          <div class="mini-header">
+            <i class="fa fa-key text-orange-400"></i>
+            <h4>Recovery Codes</h4>
+          </div>
+          <p class="mini-desc">
+            Single-use codes for emergency account recovery.
+          </p>
+          <button class="link-orange">Generate Codes</button>
+        </article>
+      </section>
+
+      <!-- WARNING -->
+      <aside role="alert" class="alert-danger mt-14">
+        <i class="fa fa-triangle-exclamation"></i>
+        <p>
+          Losing both phone and recovery codes may require
+          <strong>up to 48 hours</strong> for manual identity verification.
+        </p>
+      </aside>
+    </main>
+
+    <!-- UTILITIES -->
+    <style>
+      .icon-xl {
+        @apply w-16 h-16 rounded-3xl flex items-center justify-center text-2xl bg-brand/20 border border-brand/30;
+      }
+      .icon-md {
+        @apply w-12 h-12 rounded-2xl flex items-center justify-center bg-indigo-500/10;
+      }
+      .card {
+        @apply bg-slate-900 border border-slate-800 p-8 rounded-[3rem] shadow-2xl;
+      }
+      .glass-card {
+        @apply bg-white/5 border border-white/10 p-10 rounded-[4rem] backdrop-blur-md;
+      }
+      .label {
+        @apply text-[10px] font-black text-slate-500 uppercase tracking-widest;
+      }
+      .status-warning {
+        @apply text-xl font-black italic uppercase text-orange-400;
+      }
+      .toggle {
+        @apply w-12 h-6 rounded-full bg-slate-800 relative cursor-not-allowed;
+      }
+      .toggle span {
+        @apply w-4 h-4 bg-slate-600 rounded-full absolute top-1 left-1;
+      }
+      .card-title {
+        @apply text-lg font-black text-white;
+      }
+      .card-desc {
+        @apply text-xs text-slate-400;
+      }
+      .btn-primary {
+        @apply bg-indigo-600 text-white px-6 py-2 rounded-xl text-[10px] font-black uppercase shadow;
+      }
+      .qr-box {
+        @apply w-48 h-48 mx-auto bg-white rounded-3xl border-8 border-indigo-600/20 flex items-center justify-center;
+      }
+      .qr-placeholder {
+        @apply text-slate-400 text-xs font-black tracking-widest;
+      }
+      .hint-text {
+        @apply text-center text-[10px] font-bold text-slate-500 uppercase tracking-widest italic mt-6;
+      }
+      .mini-card {
+        @apply bg-slate-900/50 border p-8 rounded-[3rem] transition;
+      }
+      .mini-header {
+        @apply flex items-center gap-4 mb-6;
+      }
+      .mini-header h4 {
+        @apply text-sm font-black uppercase text-white;
+      }
+      .mini-desc {
+        @apply text-xs text-slate-500 mb-6;
+      }
+      .link-brand {
+        @apply text-[10px] font-black uppercase tracking-widest text-brand;
+      }
+      .link-orange {
+        @apply text-[10px] font-black uppercase tracking-widest text-orange-400;
+      }
+      .border-brand {
+        @apply hover:border-brand/40;
+      }
+      .border-orange {
+        @apply hover:border-orange-400/40;
+      }
+      .alert-danger {
+        @apply flex items-center gap-6 p-8 bg-danger/10 border border-danger/20 rounded-[3rem] text-danger text-[11px] italic;
+      }
+    </style>
+  </body>
+</html>

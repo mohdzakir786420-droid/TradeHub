@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TradeHub Admin | Product Moderation</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              success: "#22c55e",
+              danger: "#ef4444",
+              warning: "#f59e0b",
+            },
+          },
+        },
+      };
+    </script>
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+  </head>
+
+  <body
+    class="bg-[#f0f2f5] dark:bg-gray-900 min-h-screen text-gray-800 dark:text-gray-100"
+  >
+    <main class="max-w-[1600px] mx-auto p-10 space-y-10">
+      <!-- HEADER -->
+      <section class="flex justify-between items-center">
+        <div>
+          <h2 class="text-3xl font-black tracking-tight">Moderation Queue</h2>
+          <p class="text-sm opacity-60 italic">
+            Review new listings and price updates
+          </p>
+        </div>
+
+        <div class="flex space-x-4 items-center">
+          <div
+            class="bg-white dark:bg-gray-800 px-6 py-3 rounded-2xl shadow border"
+          >
+            <p class="text-[9px] uppercase font-black opacity-50">
+              Avg Review Time
+            </p>
+            <p class="text-sm font-black text-primary">14 mins</p>
+          </div>
+          <button class="btn-primary">Bulk Approve</button>
+        </div>
+      </section>
+
+      <!-- STATS -->
+      <section class="grid grid-cols-1 md:grid-cols-4 gap-6">
+        <div class="stat-card">
+          <p class="stat-label">Pending Today</p>
+          <h3 class="stat-value">142</h3>
+          <i class="fa fa-clock text-warning text-xl"></i>
+        </div>
+
+        <div class="stat-card">
+          <p class="stat-label">Auto-Flagged</p>
+          <h3 class="stat-value text-danger">08</h3>
+          <i class="fa fa-robot text-danger text-xl"></i>
+        </div>
+      </section>
+
+      <!-- TABLE -->
+      <section
+        class="bg-white dark:bg-gray-800 rounded-[3rem] shadow-xl overflow-x-auto"
+      >
+        <table class="w-full min-w-[1100px]">
+          <thead class="sticky top-0 bg-gray-50 dark:bg-gray-700">
+            <tr>
+              <th class="th w-12">
+                <input type="checkbox" aria-label="Select All" />
+              </th>
+              <th class="th">Listing</th>
+              <th class="th">Category</th>
+              <th class="th">Seller</th>
+              <th class="th">Price</th>
+              <th class="th text-right">Decision</th>
+            </tr>
+          </thead>
+
+          <tbody class="divide-y divide-gray-100 dark:divide-gray-700">
+            <tr
+              class="group hover:bg-gray-50 dark:hover:bg-gray-700 transition"
+              data-product-id="P8821"
+            >
+              <td class="td">
+                <input type="checkbox" aria-label="Select Listing" />
+              </td>
+
+              <td class="td">
+                <div class="flex space-x-4 items-center">
+                  <img
+                    src="https://via.placeholder.com/150"
+                    alt="Samsung S24 Ultra"
+                    class="w-20 h-20 rounded-2xl border object-cover"
+                  />
+                  <div>
+                    <p class="font-black">Samsung S24 Ultra – Gray</p>
+                    <span class="badge-warning mt-1"
+                      >Refurbished · Grade A</span
+                    >
+                  </div>
+                </div>
+              </td>
+
+              <td class="td">
+                <p class="font-bold text-sm">Mobiles > Refurbished</p>
+                <span class="badge-success mt-1">IMEI Verified</span>
+              </td>
+
+              <td class="td">
+                <p class="font-black italic">Vicky Electronics</p>
+                <div class="text-yellow-400 text-[10px]">★★★★☆</div>
+              </td>
+
+              <td class="td">
+                <p class="font-black">₹ 84,999</p>
+                <span class="badge-success mt-1">Competitive</span>
+              </td>
+
+              <td class="td text-right">
+                <div
+                  class="flex justify-end space-x-2 opacity-0 group-hover:opacity-100 transition"
+                >
+                  <button class="action-approve">Approve</button>
+                  <button class="action-reject">Reject</button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+
+    <!-- UTILITIES -->
+    <style>
+      .stat-card {
+        @apply bg-white dark:bg-gray-800 p-6 rounded-[2rem] shadow border flex justify-between items-center;
+      }
+      .stat-label {
+        @apply text-[10px] uppercase font-black opacity-50;
+      }
+      .stat-value {
+        @apply text-2xl font-black;
+      }
+      .th {
+        @apply px-6 py-5 text-[10px] uppercase tracking-widest font-black opacity-50;
+      }
+      .td {
+        @apply px-6 py-6;
+      }
+      .badge-success {
+        @apply block w-fit text-[9px] uppercase font-black text-success;
+      }
+      .badge-warning {
+        @apply block w-fit text-[9px] uppercase font-black text-warning;
+      }
+      .btn-primary {
+        @apply bg-gray-900 text-white px-8 py-3 rounded-2xl font-black shadow;
+      }
+      .action-approve {
+        @apply bg-green-100 text-green-700 px-5 py-2 rounded-xl text-[10px] font-black uppercase hover:bg-green-600 hover:text-white;
+      }
+      .action-reject {
+        @apply bg-red-100 text-red-600 px-5 py-2 rounded-xl text-[10px] font-black uppercase hover:bg-red-500 hover:text-white;
+      }
+    </style>
+  </body>
+</html>

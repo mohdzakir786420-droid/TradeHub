@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TradeHub | RTO Management</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+  </head>
+
+  <body class="bg-[#f8fafc] min-h-screen pb-24">
+    <main class="max-w-7xl mx-auto p-8">
+      <!-- HEADER -->
+      <header class="flex flex-col md:flex-row justify-between gap-6 mb-10">
+        <div>
+          <h1 class="text-3xl font-black text-red-600">RTO Tracker</h1>
+          <p class="text-sm text-gray-500">
+            Monitor undelivered packages returning to warehouse
+          </p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div class="stat-card border-red-100">
+            <p class="stat-label">Active RTOs</p>
+            <p class="stat-value text-red-500" id="rtoCount">2</p>
+          </div>
+          <div class="stat-card">
+            <p class="stat-label">Shipping Loss</p>
+            <p class="stat-value">₹ 4,250</p>
+          </div>
+        </div>
+      </header>
+
+      <!-- SEARCH / FILTER -->
+      <section
+        class="bg-white p-4 rounded-3xl border mb-8 flex gap-6 items-center"
+      >
+        <div class="flex-1 relative">
+          <i
+            class="fa fa-truck-loading absolute left-4 top-3.5 text-gray-300"
+          ></i>
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="Track RTO AWB Number..."
+            class="w-full pl-12 pr-4 py-3 bg-gray-50 rounded-2xl font-bold text-sm outline-none"
+            oninput="filterRTOs()"
+          />
+        </div>
+
+        <select
+          class="px-6 py-3 bg-gray-50 rounded-2xl font-bold text-xs uppercase text-gray-500"
+        >
+          <option>Reason: All</option>
+          <option>Refused COD</option>
+          <option>Customer Unavailable</option>
+          <option>Incomplete Address</option>
+        </select>
+      </section>
+
+      <!-- TABLE -->
+      <section class="bg-white rounded-[2.5rem] border overflow-hidden">
+        <table class="w-full text-left">
+          <thead class="bg-gray-50 border-b">
+            <tr>
+              <th class="th">Order & AWB</th>
+              <th class="th">Buyer</th>
+              <th class="th">Failure Reason</th>
+              <th class="th">Status</th>
+              <th class="th text-center">Action</th>
+            </tr>
+          </thead>
+
+          <tbody id="rtoTable" class="divide-y">
+            <!-- RTO ROW -->
+            <tr data-awb="782190123" class="rto-row">
+              <td class="td">
+                <p class="font-black">#TH-99201</p>
+                <p class="awb">AWB: 782190123</p>
+              </td>
+
+              <td class="td">
+                <p class="font-bold">Verma Mobiles</p>
+                <p class="location">Patna, Bihar</p>
+              </td>
+
+              <td class="td">
+                <span class="reason danger">Refused COD</span>
+              </td>
+
+              <td class="td status">
+                <span class="status-badge warning">Returning</span>
+              </td>
+
+              <td class="td text-center">
+                <button onclick="reattempt(this)" class="action-btn">
+                  Re-Attempt
+                </button>
+              </td>
+            </tr>
+
+            <!-- RTO ROW -->
+            <tr data-awb="782190445" class="rto-row opacity-80">
+              <td class="td">
+                <p class="font-black">#TH-99155</p>
+                <p class="awb">AWB: 782190445</p>
+              </td>
+
+              <td class="td">
+                <p class="font-bold">Ankit Stores</p>
+                <p class="location">Surat, Gujarat</p>
+              </td>
+
+              <td class="td">
+                <span class="reason neutral">Customer Not Found</span>
+              </td>
+
+              <td class="td status">
+                <span class="status-badge success">Restocked</span>
+              </td>
+
+              <td class="td text-center">
+                <span class="text-gray-400 text-[10px] font-black uppercase">
+                  Completed
+                </span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+
+    <!-- JS LOGIC -->
+    <script>
+      function reattempt(btn) {
+        const row = btn.closest("tr");
+        const statusCell = row.querySelector(".status");
+
+        statusCell.innerHTML =
+          '<span class="status-badge info">Re-Attempt Scheduled</span>';
+
+        btn.disabled = true;
+        btn.textContent = "Scheduled";
+        btn.classList.add("opacity-50");
+
+        recalcRTO();
+      }
+
+      function filterRTOs() {
+        const value = document.getElementById("searchInput").value;
+        document.querySelectorAll(".rto-row").forEach((row) => {
+          row.style.display = row.dataset.awb.includes(value) ? "" : "none";
+        });
+      }
+
+      function recalcRTO() {
+        const active = document.querySelectorAll(
+          ".status-badge.warning",
+        ).length;
+        document.getElementById("rtoCount").textContent = active;
+      }
+    </script>
+
+    <!-- COMPONENT STYLES -->
+    <style>
+      .th {
+        padding: 1.25rem 2rem;
+        font-size: 10px;
+        font-weight: 900;
+        text-transform: uppercase;
+        color: #9ca3af;
+      }
+      .td {
+        padding: 1.5rem 2rem;
+        font-size: 0.85rem;
+      }
+      .awb {
+        font-size: 10px;
+        color: #3b82f6;
+        font-family: monospace;
+      }
+      .location {
+        font-size: 10px;
+        color: #9ca3af;
+        text-transform: uppercase;
+        font-weight: 800;
+      }
+      .reason {
+        font-size: 10px;
+        font-weight: 900;
+        padding: 0.3rem 0.75rem;
+        border-radius: 0.5rem;
+        text-transform: uppercase;
+      }
+      .reason.danger {
+        background: #fee2e2;
+        color: #991b1b;
+      }
+      .reason.neutral {
+        background: #f3f4f6;
+        color: #6b7280;
+      }
+
+      .status-badge {
+        font-size: 10px;
+        font-weight: 900;
+        padding: 0.3rem 0.75rem;
+        border-radius: 9999px;
+        text-transform: uppercase;
+      }
+      .warning {
+        background: #ffedd5;
+        color: #c2410c;
+      }
+      .success {
+        background: #dcfce7;
+        color: #166534;
+      }
+      .info {
+        background: #e0f2fe;
+        color: #075985;
+      }
+
+      .action-btn {
+        background: #111827;
+        color: white;
+        font-size: 10px;
+        font-weight: 900;
+        padding: 0.5rem 1rem;
+        border-radius: 0.75rem;
+        text-transform: uppercase;
+      }
+      .stat-card {
+        background: white;
+        padding: 1rem 1.5rem;
+        border-radius: 1.5rem;
+        border: 1px solid #e5e7eb;
+      }
+      .stat-label {
+        font-size: 9px;
+        font-weight: 900;
+        color: #9ca3af;
+        text-transform: uppercase;
+      }
+      .stat-value {
+        font-size: 1.25rem;
+        font-weight: 900;
+      }
+    </style>
+  </body>
+</html>

@@ -1,0 +1,64 @@
+<header
+  class="h-24 bg-white/80 backdrop-blur-xl border-b border-gray-100 flex items-center justify-between px-10 sticky top-0 z-50"
+>
+  <!-- LEFT -->
+  <div class="flex items-center space-x-6">
+    <button
+      id="sidebar-toggle"
+      aria-label="Toggle sidebar"
+      class="w-10 h-10 bg-gray-50 rounded-xl text-gray-400 hover:text-blue-600 hover:bg-blue-50 active:scale-95 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-blue-200"
+    >
+      <i class="fa fa-bars-staggered"></i>
+    </button>
+
+    <div class="h-6 w-px bg-gray-200"></div>
+
+    <h2
+      class="text-sm font-black text-gray-800 uppercase tracking-widest italic"
+    >
+      Command <span class="text-blue-600">Center</span>
+    </h2>
+  </div>
+
+  <!-- RIGHT -->
+  <div class="flex items-center space-x-6">
+    <!-- Notification -->
+    <button
+      aria-label="Notifications"
+      class="relative group focus:outline-none"
+    >
+      <i
+        class="fa fa-bell text-gray-300 text-lg group-hover:text-blue-600 transition-colors"
+      ></i>
+
+      <!-- unread indicator -->
+      <span
+        class="absolute -top-1 -right-1 w-2.5 h-2.5 bg-red-500 rounded-full border-2 border-white animate-pulse"
+      ></span>
+    </button>
+
+    <!-- User -->
+    <div class="flex items-center space-x-4 pl-6 border-l border-gray-100">
+      <div class="text-right leading-tight">
+        <p class="text-[10px] font-black text-gray-800 uppercase tracking-wide">
+          TradeHub Admin
+        </p>
+        <p
+          class="text-[9px] text-green-500 font-bold uppercase italic flex items-center justify-end gap-1"
+        >
+          <span
+            class="w-1.5 h-1.5 bg-green-500 rounded-full animate-pulse"
+          ></span>
+          System Online
+        </p>
+      </div>
+
+      <!-- Avatar -->
+      <div
+        class="w-10 h-10 rounded-2xl bg-gradient-to-br from-gray-900 to-gray-700 flex items-center justify-center text-white font-black text-xs shadow-lg select-none"
+      >
+        AD
+      </div>
+    </div>
+  </div>
+</header>

@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TradeHub Admin | Commission Strategy</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+
+    <style>
+      /* ===== POLICY BADGES ===== */
+      .badge {
+        @apply px-4 py-1.5 rounded-full text-[9px] font-black uppercase tracking-widest border inline-flex;
+      }
+      .badge-standard {
+        @apply bg-green-50 text-green-600 border-green-200;
+      }
+      .badge-promo {
+        @apply bg-orange-100 text-orange-700 border-orange-200;
+      }
+      .badge-custom {
+        @apply bg-blue-50 text-blue-600 border-blue-200;
+      }
+
+      /* ===== ACTION ICONS ===== */
+      .action-btn {
+        @apply text-gray-300 hover:text-blue-600 transition-colors text-sm;
+      }
+    </style>
+  </head>
+
+  <body class="bg-[#f8fafc] min-h-screen pb-20">
+    <main class="max-w-[1600px] mx-auto p-10">
+      <!-- ================= HEADER ================= -->
+      <header
+        class="mb-12 flex flex-col md:flex-row justify-between items-end gap-6"
+      >
+        <div>
+          <h1
+            class="text-3xl font-black text-gray-900 tracking-tight underline decoration-blue-500 decoration-4 underline-offset-8"
+          >
+            Revenue Engine
+          </h1>
+          <p class="text-sm text-gray-500 font-medium mt-4 italic">
+            Marketplace commissions, fixed fees & promotional pricing control
+          </p>
+        </div>
+
+        <div class="flex space-x-3">
+          <button
+            class="bg-gray-100 text-gray-600 px-6 py-3 rounded-2xl font-black text-[10px] uppercase tracking-widest border"
+          >
+            View History
+          </button>
+          <button
+            class="bg-blue-600 text-white px-8 py-3 rounded-2xl font-black text-[10px] uppercase tracking-widest shadow-xl shadow-blue-100 hover:scale-105 transition"
+          >
+            Add New Rule
+          </button>
+        </div>
+      </header>
+
+      <!-- ================= KPI CARDS ================= -->
+      <section class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+        <div class="bg-white p-8 rounded-[3rem] border">
+          <p
+            class="text-[10px] font-black text-gray-400 uppercase tracking-widest"
+          >
+            Average Commission
+          </p>
+          <h3 class="text-4xl font-black text-blue-600 mt-2">8.4%</h3>
+          <div
+            class="mt-4 flex items-center text-[10px] font-black text-green-500 uppercase"
+          >
+            <i class="fa fa-arrow-up mr-1"></i> +0.5% vs Last Quarter
+          </div>
+        </div>
+
+        <div
+          class="bg-gray-900 p-8 rounded-[3rem] shadow-2xl text-white relative overflow-hidden"
+        >
+          <i
+            class="fa fa-coins absolute -right-4 -bottom-4 text-8xl opacity-10 rotate-12"
+          ></i>
+          <p
+            class="text-[10px] font-black opacity-50 uppercase tracking-widest"
+          >
+            Total TradeHub Earnings
+          </p>
+          <h3 class="text-4xl font-black italic mt-2">₹ 84.5 L</h3>
+          <p class="text-[10px] text-blue-400 font-bold mt-4 uppercase">
+            Direct Marketplace Revenue
+          </p>
+        </div>
+
+        <div class="bg-white p-8 rounded-[3rem] border">
+          <p
+            class="text-[10px] font-black text-gray-400 uppercase tracking-widest"
+          >
+            Fixed Fee Yield
+          </p>
+          <h3 class="text-4xl font-black text-gray-800 mt-2">₹ 12.2 L</h3>
+          <p class="text-[10px] text-gray-400 font-bold mt-4 uppercase italic">
+            ₹40/order Closing Fee
+          </p>
+        </div>
+      </section>
+
+      <!-- ================= TABLE ================= -->
+      <section class="bg-white rounded-[3rem] shadow-xl overflow-hidden">
+        <div class="p-8 border-b bg-gray-50/30">
+          <h2
+            class="text-xs font-black text-gray-400 uppercase tracking-widest"
+          >
+            Category-Wise Fee Structure
+          </h2>
+        </div>
+
+        <table class="w-full text-left">
+          <thead class="bg-gray-50">
+            <tr>
+              <th
+                class="px-10 py-6 text-[10px] font-black uppercase text-gray-400"
+              >
+                Category
+              </th>
+              <th
+                class="px-10 py-6 text-center text-[10px] font-black uppercase text-gray-400"
+              >
+                Referral %
+              </th>
+              <th
+                class="px-10 py-6 text-center text-[10px] font-black uppercase text-gray-400"
+              >
+                Fixed Fee
+              </th>
+              <th
+                class="px-10 py-6 text-[10px] font-black uppercase text-gray-400"
+              >
+                Policy
+              </th>
+              <th
+                class="px-10 py-6 text-right text-[10px] font-black uppercase text-gray-400"
+              >
+                Actions
+              </th>
+            </tr>
+          </thead>
+
+          <tbody class="divide-y">
+            <!-- STANDARD -->
+            <tr class="group hover:bg-blue-50/10 transition cursor-pointer">
+              <td class="px-10 py-8">
+                <div class="flex items-center gap-4">
+                  <div
+                    class="w-12 h-12 bg-gray-100 rounded-2xl flex items-center justify-center text-gray-400 group-hover:bg-blue-600 group-hover:text-white transition"
+                  >
+                    <i class="fa fa-mobile-screen-button"></i>
+                  </div>
+                  <div>
+                    <p class="text-sm font-black">Refurbished Mobiles</p>
+                    <p class="text-[9px] text-gray-400 uppercase font-bold">
+                      High Volume
+                    </p>
+                  </div>
+                </div>
+              </td>
+
+              <td class="px-10 py-8 text-center">
+                <span class="text-lg font-black text-blue-600 italic"
+                  >5.5%</span
+                >
+              </td>
+
+              <td class="px-10 py-8 text-center">
+                <p class="text-sm font-black">₹ 60</p>
+                <p class="text-[9px] text-gray-400 uppercase">Per Unit</p>
+              </td>
+
+              <td class="px-10 py-8">
+                <span class="badge badge-standard">Standard</span>
+              </td>
+
+              <td class="px-10 py-8 text-right space-x-3">
+                <button class="action-btn" aria-label="Edit">
+                  <i class="fa fa-pen-to-square"></i>
+                </button>
+                <button class="action-btn" aria-label="Clone">
+                  <i class="fa fa-copy"></i>
+                </button>
+              </td>
+            </tr>
+
+            <!-- PROMOTIONAL -->
+            <tr class="group bg-orange-50/30 cursor-pointer">
+              <td class="px-10 py-8">
+                <div class="flex items-center gap-4">
+                  <div
+                    class="w-12 h-12 bg-orange-100 text-orange-600 rounded-2xl flex items-center justify-center font-black text-xs"
+                  >
+                    SALE
+                  </div>
+                  <div>
+                    <p class="text-sm font-black">Fashion & Apparel</p>
+                    <p
+                      class="text-[9px] text-orange-500 uppercase italic font-bold"
+                    >
+                      Diwali Promo
+                    </p>
+                  </div>
+                </div>
+              </td>
+
+              <td class="px-10 py-8 text-center">
+                <span class="text-lg font-black text-orange-600 italic">
+                  10%
+                  <small class="text-[10px] text-gray-400 line-through"
+                    >15%</small
+                  >
+                </span>
+              </td>
+
+              <td class="px-10 py-8 text-center">
+                <p class="text-sm font-black">₹ 25</p>
+              </td>
+
+              <td class="px-10 py-8">
+                <span class="badge badge-promo">Promotional</span>
+              </td>
+
+              <td class="px-10 py-8 text-right space-x-3">
+                <button
+                  class="action-btn text-orange-400 hover:text-orange-600"
+                  aria-label="Edit"
+                >
+                  <i class="fa fa-pen-to-square"></i>
+                </button>
+                <button
+                  class="action-btn text-orange-400 hover:text-orange-600"
+                  aria-label="Disable"
+                >
+                  <i class="fa fa-ban"></i>
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TradeHub Admin | Revenue Intelligence</title>
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            borderRadius: {
+              "4xl": "2.5rem",
+            },
+          },
+        },
+      };
+    </script>
+
+    <!-- Icons & Chart -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+
+  <body
+    class="bg-[#f4f7fe] dark:bg-gray-950 text-gray-900 dark:text-gray-100 min-h-screen"
+  >
+    <!-- Header -->
+    <header
+      class="max-w-[1600px] mx-auto px-10 pt-10 flex justify-between items-center"
+    >
+      <div>
+        <h1 class="text-4xl font-black tracking-tight">
+          Revenue <span class="text-blue-600 italic">Command</span>
+        </h1>
+        <p
+          class="text-xs uppercase font-bold tracking-widest text-gray-400 mt-1"
+        >
+          Platform-wide financial intelligence
+        </p>
+      </div>
+
+      <button
+        onclick="toggleDark()"
+        class="px-4 py-2 rounded-xl bg-gray-900 text-white text-xs font-black"
+      >
+        <i class="fa fa-moon"></i>
+      </button>
+    </header>
+
+    <main class="max-w-[1600px] mx-auto p-10 space-y-14">
+      <!-- KPI CARDS -->
+      <section class="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <article class="bg-white dark:bg-gray-900 p-8 rounded-4xl shadow-sm">
+          <p class="text-[10px] font-black text-gray-400 uppercase">
+            Total GMV
+          </p>
+          <h3 class="text-3xl font-black mt-1">₹ 8.42 Cr</h3>
+          <span
+            class="inline-block mt-4 text-[10px] font-black text-green-600 bg-green-50 px-2 py-1 rounded-lg"
+          >
+            +12.4%
+          </span>
+        </article>
+
+        <article class="bg-blue-600 p-8 rounded-4xl text-white shadow-xl">
+          <p class="text-[10px] uppercase font-black opacity-70">
+            Platform Revenue
+          </p>
+          <h3 class="text-3xl font-black italic mt-1">₹ 64.8 L</h3>
+          <p class="text-[10px] opacity-70 mt-4">Post-TDS Estimate</p>
+        </article>
+
+        <article class="bg-white dark:bg-gray-900 p-8 rounded-4xl shadow-sm">
+          <p class="text-[10px] font-black text-gray-400 uppercase">
+            Avg Order Value
+          </p>
+          <h3 class="text-3xl font-black mt-1">₹ 14,250</h3>
+        </article>
+
+        <article class="bg-white dark:bg-gray-900 p-8 rounded-4xl shadow-sm">
+          <p class="text-[10px] font-black text-gray-400 uppercase">
+            Ad Revenue
+          </p>
+          <h3 class="text-3xl font-black text-purple-600 mt-1">₹ 12.2 L</h3>
+        </article>
+      </section>
+
+      <!-- CHART -->
+      <section class="bg-white dark:bg-gray-900 p-10 rounded-4xl shadow-sm">
+        <div class="flex justify-between mb-6">
+          <h4
+            class="text-xs font-black uppercase text-gray-400 tracking-widest"
+          >
+            Revenue Growth Trend
+          </h4>
+        </div>
+
+        <canvas id="revenueChart" height="120"></canvas>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-center text-[10px] text-gray-400 py-10">
+      © 2026 TradeHub • Financial Intelligence System
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+      const ctx = document.getElementById("revenueChart");
+
+      new Chart(ctx, {
+        type: "line",
+        data: {
+          labels: [
+            "Feb 1",
+            "Feb 2",
+            "Feb 3",
+            "Feb 4",
+            "Feb 5",
+            "Feb 6",
+            "Feb 7",
+            "Feb 8",
+          ],
+          datasets: [
+            {
+              label: "GMV",
+              data: [52, 58, 55, 62, 68, 71, 75, 84],
+              borderWidth: 3,
+              borderColor: "#2563eb",
+              tension: 0.4,
+              fill: false,
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          plugins: {
+            legend: { display: false },
+          },
+        },
+      });
+
+      function toggleDark() {
+        document.documentElement.classList.toggle("dark");
+      }
+    </script>
+  </body>
+</html>

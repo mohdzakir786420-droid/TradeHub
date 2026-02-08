@@ -1,0 +1,110 @@
+<section
+  class="w-96 bg-white rounded-[2.5rem] shadow-2xl border border-gray-100 overflow-hidden"
+  aria-label="Recent activity feed"
+>
+  <!-- HEADER -->
+  <header class="p-6 bg-gray-900 text-white flex justify-between items-center">
+    <h4 class="text-xs font-black uppercase tracking-widest">Activity Feed</h4>
+    <span
+      class="bg-blue-600 px-2 py-0.5 rounded-full text-[9px] font-bold"
+      data-count="4"
+    >
+      4 New
+    </span>
+  </header>
+
+  <!-- ACTIVITY LIST -->
+  <div
+    class="max-h-[400px] overflow-y-auto divide-y divide-gray-50 scrollbar-thin"
+  >
+    <!-- ACTIVITY ITEM -->
+    <article
+      data-activity-id="act_9921"
+      data-type="order"
+      data-status="unread"
+      class="activity-item group"
+    >
+      <div class="activity-icon bg-green-100 text-green-600">
+        <i class="fa fa-shopping-bag text-xs"></i>
+      </div>
+
+      <div class="activity-content">
+        <p class="activity-title">New Bulk Order Received</p>
+        <p class="activity-desc">
+          Order <strong>#TH-9921</strong> from <strong>Indore Tech</strong> is
+          pending approval.
+        </p>
+        <time class="activity-time" datetime="2026-02-08T11:55">
+          Just Now
+        </time>
+      </div>
+
+      <span class="unread-dot"></span>
+    </article>
+
+    <!-- SECURITY ALERT -->
+    <article
+      data-activity-id="act_login_21"
+      data-type="security"
+      data-status="read"
+      class="activity-item hover:bg-red-50/40"
+    >
+      <div class="activity-icon bg-red-100 text-red-600">
+        <i class="fa fa-shield-halved text-xs"></i>
+      </div>
+
+      <div class="activity-content">
+        <p class="activity-title">Security Login Alert</p>
+        <p class="activity-desc">
+          New login detected from <strong>Windows 11</strong> (IP:
+          103.xxx.xxx.xxx)
+        </p>
+        <time class="activity-time text-gray-400" datetime="2026-02-08T11:40">
+          14 Minutes Ago
+        </time>
+      </div>
+    </article>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="p-4 bg-gray-50 text-center">
+    <button
+      data-action="mark-all-read"
+      class="text-[10px] font-black uppercase text-gray-400 hover:text-blue-600 transition-colors"
+    >
+      Mark all as read
+    </button>
+  </footer>
+</section>
+
+<!-- COMPONENT UTILITIES -->
+<style>
+  .activity-item {
+    @apply relative p-5 flex gap-4 cursor-pointer transition hover:bg-blue-50/50;
+  }
+  .activity-icon {
+    @apply w-10 h-10 rounded-2xl flex items-center justify-center shrink-0;
+  }
+  .activity-content {
+    @apply flex-1;
+  }
+  .activity-title {
+    @apply text-[11px] font-black text-gray-800;
+  }
+  .activity-desc {
+    @apply text-[9px] text-gray-400 font-medium leading-tight mt-1;
+  }
+  .activity-time {
+    @apply text-[8px] text-blue-500 font-black uppercase mt-2 block;
+  }
+  .unread-dot {
+    @apply absolute right-5 top-6 w-2 h-2 bg-blue-600 rounded-full;
+  }
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 4px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: #cbd5f5;
+    border-radius: 10px;
+  }
+</style>

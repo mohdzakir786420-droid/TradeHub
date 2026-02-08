@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TradeHub | Tax & Compliance</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+  </head>
+
+  <body class="bg-[#f8fafc] min-h-screen pb-24">
+    <main class="max-w-7xl mx-auto p-8">
+      <!-- HEADER -->
+      <header class="flex flex-col md:flex-row justify-between gap-6 mb-10">
+        <div>
+          <h1 class="text-3xl font-black text-gray-900">Tax & Compliance</h1>
+          <p class="text-sm text-gray-500 italic">
+            GST-ready reports & financial summaries
+          </p>
+        </div>
+
+        <div class="flex gap-3">
+          <select
+            id="fySelect"
+            onchange="changeFY()"
+            class="bg-white px-4 py-2.5 rounded-xl border font-bold text-xs"
+          >
+            <option value="2025">FY 2025-26</option>
+            <option value="2024">FY 2024-25</option>
+          </select>
+
+          <button
+            onclick="exportAll()"
+            class="bg-gray-900 text-white px-6 py-2.5 rounded-xl text-xs font-bold"
+          >
+            <i class="fa fa-file-export mr-2"></i> Export All
+          </button>
+        </div>
+      </header>
+
+      <!-- SUMMARY -->
+      <section class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+        <div class="card blue">
+          <p class="label">Total GST Collected</p>
+          <h3 class="value" id="gstTotal">₹ 0</h3>
+          <p class="note">GSTR-1 Ready</p>
+        </div>
+
+        <div class="card green">
+          <p class="label">TCS (1%)</p>
+          <h3 class="value" id="tcsTotal">₹ 0</h3>
+          <p class="note">As per 52(1)</p>
+        </div>
+
+        <div class="card purple">
+          <p class="label">Platform Fee Invoices</p>
+          <h3 class="value">12 Bills</h3>
+          <p class="note">ITC Available</p>
+        </div>
+      </section>
+
+      <!-- TABLE -->
+      <section class="bg-white rounded-[2.5rem] border overflow-hidden">
+        <div class="px-8 py-6 border-b bg-gray-50">
+          <h4 class="text-xs font-black uppercase tracking-widest">
+            Monthly Financial Reports
+          </h4>
+        </div>
+
+        <table class="w-full text-left">
+          <thead class="border-b">
+            <tr>
+              <th class="th">Month</th>
+              <th class="th">Gross Sales</th>
+              <th class="th">GST (18%)</th>
+              <th class="th">Settlement</th>
+              <th class="th text-center">Downloads</th>
+            </tr>
+          </thead>
+
+          <tbody id="reportTable" class="divide-y"></tbody>
+        </table>
+      </section>
+    </main>
+
+    <!-- LOGIC -->
+    <script>
+      const DATA = {
+        2025: [
+          { month: "January 2026", sales: 850000 },
+          { month: "February 2026", sales: 420000 },
+        ],
+        2024: [
+          { month: "December 2025", sales: 610000 },
+          { month: "November 2025", sales: 540000 },
+        ],
+      };
+
+      function changeFY() {
+        const fy = document.getElementById("fySelect").value;
+        render(fy);
+      }
+
+      function render(fy) {
+        let gstTotal = 0;
+        let tcsTotal = 0;
+        const table = document.getElementById("reportTable");
+        table.innerHTML = "";
+
+        DATA[fy].forEach((row) => {
+          const gst = row.sales * 0.18;
+          const tcs = row.sales * 0.01;
+          const settlement = row.sales - gst - tcs;
+
+          gstTotal += gst;
+          tcsTotal += tcs;
+
+          table.innerHTML += `
+      <tr class="hover:bg-blue-50/20">
+        <td class="td font-black">${row.month}</td>
+        <td class="td">₹ ${row.sales.toLocaleString()}</td>
+        <td class="td text-blue-600">₹ ${gst.toLocaleString()}</td>
+        <td class="td font-black">₹ ${settlement.toLocaleString()}</td>
+        <td class="td text-center">
+          <button onclick="download('${row.month}')"
+            class="icon-btn">
+            <i class="fa fa-file-invoice"></i>
+          </button>
+        </td>
+      </tr>`;
+        });
+
+        document.getElementById("gstTotal").textContent =
+          "₹ " + gstTotal.toLocaleString();
+        document.getElementById("tcsTotal").textContent =
+          "₹ " + tcsTotal.toLocaleString();
+      }
+
+      function download(month) {
+        alert("Downloading GST report for " + month);
+      }
+
+      function exportAll() {
+        alert("Exporting full FY tax data");
+      }
+
+      render(2025);
+    </script>
+
+    <!-- STYLES -->
+    <style>
+      .th {
+        padding: 1.25rem 2rem;
+        font-size: 10px;
+        font-weight: 900;
+        color: #9ca3af;
+        text-transform: uppercase;
+      }
+      .td {
+        padding: 1.5rem 2rem;
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: #374151;
+      }
+      .card {
+        background: white;
+        padding: 2rem;
+        border-radius: 2.5rem;
+        border: 1px solid #e5e7eb;
+      }
+      .card.blue {
+        border-color: #dbeafe;
+      }
+      .card.green {
+        border-color: #dcfce7;
+      }
+      .card.purple {
+        border-color: #ede9fe;
+      }
+      .label {
+        font-size: 10px;
+        font-weight: 900;
+        text-transform: uppercase;
+      }
+      .value {
+        font-size: 2rem;
+        font-weight: 900;
+      }
+      .note {
+        font-size: 10px;
+        color: #9ca3af;
+        margin-top: 1rem;
+        font-weight: 800;
+        text-transform: uppercase;
+      }
+      .icon-btn {
+        background: #f3f4f6;
+        padding: 0.5rem;
+        border-radius: 0.5rem;
+        color: #6b7280;
+      }
+      .icon-btn:hover {
+        background: #dbeafe;
+        color: #2563eb;
+      }
+    </style>
+  </body>
+</html>

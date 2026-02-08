@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TradeHub | Conversion Intelligence</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+  </head>
+
+  <body class="bg-[#f8fafc] min-h-screen">
+    <main class="max-w-7xl mx-auto p-8 space-y-12">
+      <!-- HEADER -->
+      <div class="flex flex-col md:flex-row justify-between gap-6">
+        <div>
+          <h1 class="text-3xl font-black text-gray-900">
+            Conversion Intelligence
+          </h1>
+          <p class="text-sm text-gray-500">
+            From traffic to revenue — spot leaks & fix faster.
+          </p>
+        </div>
+        <div class="flex bg-white border rounded-2xl p-1 shadow-sm">
+          <button
+            class="px-5 py-2 bg-gray-900 text-white rounded-xl text-xs font-bold"
+          >
+            30 Days
+          </button>
+          <button
+            class="px-5 py-2 text-gray-400 text-xs font-bold hover:text-gray-800"
+          >
+            Quarter
+          </button>
+        </div>
+      </div>
+
+      <!-- FUNNEL -->
+      <div class="bg-white rounded-[2.5rem] p-10 border shadow-sm">
+        <h3
+          class="text-xs font-black text-gray-400 uppercase tracking-widest mb-8"
+        >
+          Customer Funnel
+        </h3>
+
+        <div class="space-y-6">
+          <!-- STEP -->
+          <div>
+            <div class="flex justify-between mb-2">
+              <span class="text-sm font-bold text-gray-700">Sessions</span>
+              <span class="font-black">1,45,200</span>
+            </div>
+            <div class="h-3 bg-gray-100 rounded-full overflow-hidden">
+              <div class="w-full h-full bg-blue-600"></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex justify-between mb-2">
+              <span class="text-sm font-bold text-gray-700">Product Views</span>
+              <span class="font-black"
+                >82,400 <small class="text-blue-500">(56.7%)</small></span
+              >
+            </div>
+            <div class="h-3 bg-gray-100 rounded-full overflow-hidden">
+              <div class="w-[56.7%] h-full bg-blue-400"></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex justify-between mb-2">
+              <span class="text-sm font-bold text-gray-700">Add to Cart</span>
+              <span class="font-black"
+                >12,100 <small class="text-orange-500">(14.6%)</small></span
+              >
+            </div>
+            <div class="h-3 bg-gray-100 rounded-full overflow-hidden">
+              <div class="w-[14.6%] min-w-[6%] h-full bg-orange-400"></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex justify-between mb-2">
+              <span class="text-sm font-bold text-green-600"
+                >Successful Orders</span
+              >
+              <span class="font-black">
+                4,930
+                <span
+                  class="ml-2 text-[10px] bg-green-100 text-green-700 px-2 py-1 rounded-full"
+                  >3.4%</span
+                >
+              </span>
+            </div>
+            <div class="h-3 bg-gray-100 rounded-full overflow-hidden">
+              <div class="w-[8%] h-full bg-green-500"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- INSIGHTS -->
+      <div class="grid md:grid-cols-2 gap-8">
+        <!-- DROP OFF -->
+        <div class="bg-gray-900 text-white p-10 rounded-[2.5rem] shadow-xl">
+          <h4
+            class="text-xs text-blue-400 font-black uppercase tracking-widest mb-6"
+          >
+            Fix This First
+          </h4>
+
+          <div class="space-y-5">
+            <div class="flex gap-4">
+              <div
+                class="w-9 h-9 bg-red-500/20 rounded-full flex items-center justify-center"
+              >
+                <i class="fa fa-truck-fast text-red-400 text-xs"></i>
+              </div>
+              <div>
+                <p class="font-bold text-sm">Shipping Cost Shock</p>
+                <p class="text-[11px] opacity-70">
+                  35% users drop after seeing delivery charges.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex gap-4">
+              <div
+                class="w-9 h-9 bg-orange-500/20 rounded-full flex items-center justify-center"
+              >
+                <i class="fa fa-image text-orange-400 text-xs"></i>
+              </div>
+              <div>
+                <p class="font-bold text-sm">Low Image Trust</p>
+                <p class="text-[11px] opacity-70">
+                  Refurbished products need 4+ images.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <button
+            class="mt-8 w-full bg-white text-gray-900 py-3 rounded-xl text-xs font-black hover:bg-gray-100 transition"
+          >
+            Improve Conversion Now
+          </button>
+        </div>
+
+        <!-- DEVICE -->
+        <div class="bg-white p-10 rounded-[2.5rem] border shadow-sm">
+          <h4
+            class="text-xs font-black text-gray-400 uppercase tracking-widest mb-6"
+          >
+            Device Performance (India)
+          </h4>
+
+          <div class="flex justify-between items-center mb-6">
+            <div class="flex gap-4 items-center">
+              <div
+                class="w-12 h-12 bg-gray-100 rounded-xl flex items-center justify-center"
+              >
+                <i class="fa fa-mobile text-xl"></i>
+              </div>
+              <div>
+                <p class="text-xs font-black">Mobile</p>
+                <p class="text-[10px] text-green-600">92% Sales</p>
+              </div>
+            </div>
+            <span class="text-xl font-black">4.1%</span>
+          </div>
+
+          <div class="flex justify-between items-center opacity-50">
+            <div class="flex gap-4 items-center">
+              <div
+                class="w-12 h-12 bg-gray-100 rounded-xl flex items-center justify-center"
+              >
+                <i class="fa fa-desktop text-xl"></i>
+              </div>
+              <div>
+                <p class="text-xs font-black">Desktop</p>
+                <p class="text-[10px]">8% Sales</p>
+              </div>
+            </div>
+            <span class="text-xl font-black">1.2%</span>
+          </div>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

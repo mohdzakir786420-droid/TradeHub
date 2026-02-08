@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TradeHub Admin | Financial Reconciliation</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+
+    <style>
+      /* ===== BADGES ===== */
+      .badge {
+        @apply px-3 py-1 rounded-lg text-[9px] font-black uppercase tracking-widest border;
+      }
+      .badge-dr {
+        @apply bg-red-50 text-red-600 border-red-200;
+      }
+      .badge-cr {
+        @apply bg-green-50 text-green-600 border-green-200;
+      }
+      .badge-risk {
+        @apply bg-orange-50 text-orange-600 border-orange-200;
+      }
+      .badge-safe {
+        @apply bg-blue-50 text-blue-600 border-blue-200;
+      }
+
+      /* ===== ACTION STATES ===== */
+      .btn-action {
+        @apply px-4 py-2 rounded-xl text-[10px] font-black uppercase transition;
+      }
+      .btn-approve {
+        @apply bg-gray-900 text-white hover:bg-black;
+      }
+      .btn-disabled {
+        @apply bg-gray-100 text-gray-400 cursor-not-allowed;
+      }
+    </style>
+  </head>
+
+  <body class="bg-[#f0f4f8] min-h-screen pb-20">
+    <main class="max-w-[1600px] mx-auto p-10">
+      <!-- ================= HEADER ================= -->
+      <header class="mb-10 flex justify-between items-center">
+        <div>
+          <h1 class="text-3xl font-black tracking-tight">Financial Ledger</h1>
+          <p class="text-sm text-gray-500 italic">
+            Order-level audits, recoveries & settlement adjustments
+          </p>
+        </div>
+
+        <div
+          class="bg-white px-6 py-3 rounded-2xl border flex items-center gap-4"
+        >
+          <span class="text-[10px] font-black text-gray-400 uppercase"
+            >Ledger Health</span
+          >
+          <span class="text-xs font-black text-green-500">
+            <i class="fa fa-circle-check mr-1"></i> Balanced
+          </span>
+        </div>
+      </header>
+
+      <!-- ================= LOGIC PANEL ================= -->
+      <section
+        class="bg-gray-900 p-10 rounded-[3rem] mb-12 text-white relative overflow-hidden shadow-2xl"
+      >
+        <div
+          class="relative z-10 flex flex-col md:flex-row justify-between items-center gap-10"
+        >
+          <div class="max-w-md">
+            <h2 class="text-xl font-black italic text-blue-400 mb-4">
+              Net Settlement Formula
+            </h2>
+            <p class="text-xs opacity-70 leading-relaxed">
+              All payouts are reconciled using credit-debit delta logic to
+              ensure platform and seller balances remain consistent.
+            </p>
+          </div>
+
+          <div
+            class="bg-white/5 p-8 rounded-3xl border border-white/10 backdrop-blur-xl"
+          >
+            <p
+              class="text-[10px] font-black opacity-50 uppercase tracking-[0.2em] mb-4"
+            >
+              Core Formula
+            </p>
+            <p class="text-2xl font-black italic tracking-wider">
+              Net = (Cr − Dr) ± Adj
+            </p>
+          </div>
+        </div>
+
+        <i
+          class="fa fa-scale-balanced absolute -right-10 -bottom-10 text-[15rem] opacity-5"
+        ></i>
+      </section>
+
+      <!-- ================= LEDGER TABLE ================= -->
+      <section class="bg-white rounded-[3rem] shadow-xl overflow-hidden">
+        <div
+          class="p-8 bg-gray-50/60 border-b flex justify-between items-center"
+        >
+          <h3
+            class="text-xs font-black uppercase tracking-widest text-gray-400"
+          >
+            Active Adjustments
+          </h3>
+          <div class="flex gap-3">
+            <button class="btn-action bg-white border text-gray-500">
+              Filter
+            </button>
+            <button class="btn-action bg-blue-600 text-white shadow-lg">
+              Run Audit
+            </button>
+          </div>
+        </div>
+
+        <table class="w-full text-left">
+          <thead class="bg-gray-50">
+            <tr>
+              <th
+                class="px-10 py-6 text-[10px] font-black uppercase text-gray-400"
+              >
+                Reference
+              </th>
+              <th
+                class="px-10 py-6 text-[10px] font-black uppercase text-gray-400"
+              >
+                Seller
+              </th>
+              <th
+                class="px-10 py-6 text-center text-[10px] font-black uppercase text-gray-400"
+              >
+                Nature
+              </th>
+              <th
+                class="px-10 py-6 text-right text-[10px] font-black uppercase text-gray-400"
+              >
+                Impact
+              </th>
+              <th
+                class="px-10 py-6 text-right text-[10px] font-black uppercase text-gray-400"
+              >
+                Action
+              </th>
+            </tr>
+          </thead>
+
+          <tbody class="divide-y">
+            <!-- ROW 1 -->
+            <tr
+              class="hover:bg-gray-50 transition"
+              data-type="debit"
+              data-status="pending"
+            >
+              <td class="px-10 py-8">
+                <p class="text-sm font-black">#ORD-9921-RTN</p>
+                <p class="text-[9px] text-gray-400 uppercase">Return ID 4421</p>
+              </td>
+
+              <td class="px-10 py-8 font-black text-gray-700">
+                Vicky Electronics
+              </td>
+
+              <td class="px-10 py-8 text-center">
+                <span class="badge badge-dr">Debit • Recovery</span>
+              </td>
+
+              <td class="px-10 py-8 text-right">
+                <p class="text-sm font-black text-red-600">− ₹ 14,200</p>
+                <span class="badge badge-risk mt-1 inline-block"
+                  >High Impact</span
+                >
+              </td>
+
+              <td class="px-10 py-8 text-right">
+                <button class="btn-action btn-approve">Approve</button>
+              </td>
+            </tr>
+
+            <!-- ROW 2 -->
+            <tr class="bg-gray-50/40" data-type="credit" data-status="locked">
+              <td class="px-10 py-8">
+                <p class="text-sm font-black">#ADJ-MNL-201</p>
+                <p class="text-[9px] text-gray-400 uppercase">Ticket TK-881</p>
+              </td>
+
+              <td class="px-10 py-8 font-black text-gray-700">
+                Jai Shree Wholesalers
+              </td>
+
+              <td class="px-10 py-8 text-center">
+                <span class="badge badge-cr">Credit • Manual</span>
+              </td>
+
+              <td class="px-10 py-8 text-right">
+                <p class="text-sm font-black text-green-600">+ ₹ 2,500</p>
+                <span class="badge badge-safe mt-1 inline-block"
+                  >Audit Locked</span
+                >
+              </td>
+
+              <td class="px-10 py-8 text-right">
+                <button class="btn-action btn-disabled" disabled>
+                  Processed
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+  </body>
+</html>

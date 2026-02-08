@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TradeHub | SLA Compliance</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+  </head>
+
+  <body class="bg-[#f8fafc] min-h-screen">
+    <main class="max-w-5xl mx-auto p-8">
+      <!-- HEADER -->
+      <div class="mb-10">
+        <h2 class="text-3xl font-black text-gray-900">SLA Performance</h2>
+        <p class="text-sm text-gray-500 italic">
+          Track fulfillment speed & avoid penalties
+        </p>
+      </div>
+
+      <!-- KPI CARDS -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-10">
+        <!-- SLA RING -->
+        <div
+          class="bg-white p-10 rounded-[3rem] border shadow-sm flex flex-col items-center"
+        >
+          <div class="relative w-32 h-32 mb-6">
+            <svg viewBox="0 0 36 36" class="w-full h-full">
+              <path
+                stroke-width="3"
+                stroke="currentColor"
+                fill="none"
+                class="text-gray-100"
+                d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831
+           a 15.9155 15.9155 0 0 1 0 -31.831"
+              />
+              <path
+                id="slaCircle"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke="currentColor"
+                fill="none"
+                class="text-green-500"
+                stroke-dasharray="0,100"
+                d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831
+           a 15.9155 15.9155 0 0 1 0 -31.831"
+              />
+            </svg>
+            <div class="absolute inset-0 flex items-center justify-center">
+              <span id="slaPercent" class="text-3xl font-black text-gray-800"
+                >0%</span
+              >
+            </div>
+          </div>
+
+          <h4 class="font-black text-lg uppercase">Dispatch Health</h4>
+          <p class="text-xs text-gray-400 mt-2">Target: ≥ 95% (Gold Badge)</p>
+        </div>
+
+        <!-- URGENT CARD -->
+        <div class="bg-red-900 p-10 rounded-[3rem] text-white shadow-2xl">
+          <p
+            class="text-[10px] font-black uppercase tracking-[0.2em] opacity-60 mb-4"
+          >
+            Urgent Attention
+          </p>
+          <h3 id="urgentCount" class="text-4xl font-black mb-4">0 Orders</h3>
+          <p class="text-sm opacity-80 mb-6">
+            Orders nearing 24-hour dispatch SLA. Penalty: ₹50 per order
+          </p>
+          <button
+            onclick="shipNow()"
+            class="w-full bg-white text-red-600 py-4 rounded-2xl font-black text-xs uppercase tracking-widest hover:bg-gray-100"
+          >
+            Ship Now to Save SLA
+          </button>
+        </div>
+      </div>
+
+      <!-- HISTORY TABLE -->
+      <div class="bg-white rounded-[2.5rem] shadow-sm border overflow-hidden">
+        <div class="px-8 py-6 border-b">
+          <h4 class="font-black uppercase tracking-widest text-xs">
+            SLA Breach History
+          </h4>
+        </div>
+
+        <table class="w-full text-left">
+          <thead class="bg-gray-50 border-b">
+            <tr>
+              <th class="th">Order ID</th>
+              <th class="th">Deadline</th>
+              <th class="th">Actual Dispatch</th>
+              <th class="th">Delay</th>
+              <th class="th">Penalty</th>
+            </tr>
+          </thead>
+          <tbody id="slaTable" class="divide-y"></tbody>
+        </table>
+      </div>
+    </main>
+
+    <script>
+      /* =============================
+   DATA (API READY)
+============================= */
+      const totalOrders = 60;
+      const onTimeOrders = 55;
+      const urgentOrders = 5;
+
+      const breaches = [
+        {
+          order: "#TH-99102",
+          deadline: "08 Feb, 10:00 AM",
+          actual: "08 Feb, 04:00 PM",
+          delay: "6 Hours",
+          penalty: 50,
+        },
+      ];
+
+      /* =============================
+   SLA CALCULATION
+============================= */
+      const sla = totalOrders
+        ? Math.round((onTimeOrders / totalOrders) * 100)
+        : 0;
+      const slaEl = document.getElementById("slaPercent");
+      if (slaEl) slaEl.innerText = sla + "%";
+
+      const slaCircleEl = document.getElementById("slaCircle");
+      if (slaCircleEl) {
+        // stroke-dasharray expects a string like "<value>,100"
+        slaCircleEl.setAttribute("stroke-dasharray", `${sla},100`);
+      }
+
+      const urgentEl = document.getElementById("urgentCount");
+      if (urgentEl) urgentEl.innerText = urgentOrders + " Orders";
+
+      /* =============================
+   TABLE RENDER
+============================= */
+      const table = document.getElementById("slaTable");
+      if (table) {
+        breaches.forEach((b) => {
+          table.innerHTML += `
+      <tr>
+        <td class="td font-black">${b.order}</td>
+        <td class="td">${b.deadline}</td>
+        <td class="td">${b.actual}</td>
+        <td class="td text-red-500 font-black">${b.delay}</td>
+        <td class="td font-black">₹ ${b.penalty}</td>
+      </tr>`;
+        });
+      }
+
+      /* =============================
+   ACTION
+============================= */
+      function shipNow() {
+        alert("Redirecting to pending dispatch screen 🚀");
+      }
+    </script>
+
+    <style>
+      .th {
+        padding: 1.25rem 2rem;
+        font-size: 10px;
+        font-weight: 900;
+        text-transform: uppercase;
+        color: #9ca3af;
+      }
+      .td {
+        padding: 1.5rem 2rem;
+        font-size: 12px;
+        font-weight: 700;
+        color: #4b5563;
+      }
+    </style>
+  </body>
+</html>

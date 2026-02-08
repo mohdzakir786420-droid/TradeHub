@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TradeHub | Sales Analytics</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+  </head>
+
+  <body class="bg-[#f8fafc] min-h-screen">
+    <main class="max-w-7xl mx-auto p-8">
+      <!-- HEADER -->
+      <div
+        class="flex flex-col md:flex-row justify-between items-start md:items-center mb-10 gap-4"
+      >
+        <div>
+          <h2 class="text-3xl font-black text-gray-900">Sales Analytics</h2>
+          <p class="text-sm text-gray-500 italic">
+            Revenue trends & product intelligence
+          </p>
+        </div>
+
+        <div class="flex items-center space-x-3">
+          <select
+            class="bg-white px-4 py-2.5 rounded-xl border text-xs font-bold shadow-sm"
+          >
+            <option>Last 30 Days</option>
+            <option>This Quarter</option>
+            <option>Financial Year</option>
+          </select>
+          <button
+            onclick="exportPDF()"
+            class="bg-gray-900 text-white px-6 py-2.5 rounded-xl text-xs font-black shadow-lg hover:bg-black"
+          >
+            <i class="fa fa-file-download mr-2"></i> Export PDF
+          </button>
+        </div>
+      </div>
+
+      <!-- KPI -->
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-10">
+        <div class="card">
+          <p class="label">Total Revenue</p>
+          <h3 id="revenue" class="value">₹0</h3>
+          <span id="revGrowth" class="growth up"></span>
+        </div>
+
+        <div class="card">
+          <p class="label">Total Orders</p>
+          <h3 id="orders" class="value">0</h3>
+          <span id="orderGrowth" class="growth up"></span>
+        </div>
+
+        <div class="card">
+          <p class="label">Avg Order Value</p>
+          <h3 id="aov" class="value">₹0</h3>
+          <span id="aovGrowth" class="growth down"></span>
+        </div>
+
+        <div class="bg-blue-600 p-6 rounded-[2.5rem] shadow-xl text-white">
+          <p class="label text-white opacity-60">Conversion Rate</p>
+          <h3 id="conversion" class="text-2xl font-black">0%</h3>
+          <span class="text-[10px] font-black opacity-80"
+            >Excellent Health</span
+          >
+        </div>
+      </div>
+
+      <!-- SEGMENTS + BESTSELLERS -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-10">
+        <div class="box">
+          <h4 class="title">Revenue Segmentation</h4>
+          <div id="segments" class="space-y-6"></div>
+        </div>
+
+        <div class="box">
+          <h4 class="title">Top Bestsellers</h4>
+          <div id="bestsellers" class="space-y-4"></div>
+        </div>
+      </div>
+
+      <!-- AI INSIGHT -->
+      <div
+        class="bg-gray-900 p-8 rounded-[2.5rem] text-white relative overflow-hidden"
+      >
+        <p
+          class="text-[10px] font-black text-blue-400 tracking-[0.2em] uppercase mb-2"
+        >
+          Growth AI Insight
+        </p>
+        <h4 id="aiHeadline" class="text-lg font-bold"></h4>
+        <p id="aiDesc" class="text-xs opacity-60 mt-1"></p>
+        <i
+          class="fa fa-lightbulb text-6xl opacity-10 absolute -right-4 -bottom-4"
+        ></i>
+      </div>
+    </main>
+
+    <script>
+      /* ==========================
+   DATA (API READY)
+========================== */
+      const analytics = {
+        revenue: 2485200,
+        revenueGrowth: 12.5,
+        orders: 1240,
+        orderGrowth: 8.2,
+        aov: 2004,
+        aovGrowth: -2.1,
+        conversion: 3.4,
+
+        segments: [
+          { name: "New Products", amount: 1820000 },
+          { name: "Refurbished Items", amount: 665200 },
+        ],
+
+        bestsellers: [
+          { name: "Samsung S24 Ultra", sold: 450 },
+          { name: "iPhone 13 (Refurbished)", sold: 120 },
+        ],
+      };
+
+      /* ==========================
+   KPI RENDER
+========================== */
+      const revenue = document.getElementById("revenue");
+      const orders = document.getElementById("orders");
+      const aov = document.getElementById("aov");
+      const conversion = document.getElementById("conversion");
+      const revGrowth = document.getElementById("revGrowth");
+      const orderGrowth = document.getElementById("orderGrowth");
+      const aovGrowth = document.getElementById("aovGrowth");
+
+      if (revenue)
+        revenue.innerText = "₹ " + analytics.revenue.toLocaleString("en-IN");
+      if (orders) orders.innerText = analytics.orders.toLocaleString();
+      if (aov) aov.innerText = "₹ " + analytics.aov.toLocaleString("en-IN");
+      if (conversion) conversion.innerText = analytics.conversion + "%";
+
+      if (revGrowth)
+        revGrowth.innerHTML = `▲ ${analytics.revenueGrowth}% vs last month`;
+      if (orderGrowth) orderGrowth.innerHTML = `▲ ${analytics.orderGrowth}%`;
+      if (aovGrowth)
+        aovGrowth.innerHTML = `▼ ${Math.abs(analytics.aovGrowth)}%`;
+
+      /* ==========================
+   SEGMENTS
+========================== */
+      const segmentsEl = document.getElementById("segments");
+      const totalRev = analytics.segments.reduce((a, b) => a + b.amount, 0);
+
+      if (segmentsEl) {
+        segmentsEl.innerHTML = "";
+        analytics.segments.forEach((s) => {
+          const pct = totalRev ? Math.round((s.amount / totalRev) * 100) : 0;
+          segmentsEl.innerHTML += `
+      <div>
+        <div class="flex justify-between mb-2">
+          <span class="text-xs font-bold">${s.name}</span>
+          <span class="text-xs font-black">₹ ${s.amount.toLocaleString("en-IN")} (${pct}%)</span>
+        </div>
+        <div class="w-full h-2 bg-gray-50 rounded-full overflow-hidden">
+          <div style="width:${pct}%" class="h-full bg-blue-500"></div>
+        </div>
+      </div>`;
+        });
+      }
+
+      /* ==========================
+   BESTSELLERS
+========================== */
+      const bestsellersEl = document.getElementById("bestsellers");
+      if (bestsellersEl) {
+        bestsellersEl.innerHTML = "";
+        analytics.bestsellers.forEach((p, i) => {
+          bestsellersEl.innerHTML += `
+    <div class="flex justify-between items-center p-3 bg-gray-50 rounded-2xl">
+      <div class="flex items-center space-x-3">
+        <div class="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center text-blue-600 font-black text-[10px]">
+          #${i + 1}
+        </div>
+        <span class="text-xs font-bold">${p.name}</span>
+      </div>
+      <span class="text-xs font-black">${p.sold} Sold</span>
+    </div>`;
+        });
+      }
+
+      /* ==========================
+   AI INSIGHT
+========================== */
+      const aiHeadline = document.getElementById("aiHeadline");
+      const aiDesc = document.getElementById("aiDesc");
+
+      if (aiHeadline)
+        aiHeadline.innerText =
+          "Refurbished products deliver higher profit margins";
+      if (aiDesc)
+        aiDesc.innerText =
+          "Your refurbished category shows ~15% higher net margin. Increasing Grade A+ inventory can significantly boost monthly profit.";
+
+      /* ==========================
+   ACTION
+========================== */
+      function exportPDF() {
+        alert("PDF export will be available with backend integration 📄");
+      }
+    </script>
+
+    <style>
+      .card {
+        background: white;
+        padding: 1.5rem;
+        border-radius: 2.5rem;
+        border: 1px solid #f1f5f9;
+      }
+      .label {
+        font-size: 10px;
+        font-weight: 900;
+        text-transform: uppercase;
+        color: #9ca3af;
+      }
+      .value {
+        font-size: 1.5rem;
+        font-weight: 900;
+      }
+      .growth {
+        font-size: 10px;
+        font-weight: 900;
+        text-transform: uppercase;
+      }
+      .up {
+        color: #22c55e;
+      }
+      .down {
+        color: #ef4444;
+      }
+      .box {
+        background: white;
+        padding: 2rem;
+        border-radius: 3rem;
+        border: 1px solid #f1f5f9;
+      }
+      .title {
+        font-size: 12px;
+        font-weight: 900;
+        text-transform: uppercase;
+        margin-bottom: 1.5rem;
+      }
+    </style>
+  </body>
+</html>

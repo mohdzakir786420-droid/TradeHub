@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TradeHub | Secure Login</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+  </head>
+
+  <body class="bg-[#f0f2f5] min-h-screen flex items-center justify-center p-4">
+    <div
+      class="bg-white w-full max-w-md rounded-2xl shadow-xl overflow-hidden border-t-4 border-[#2874f0]"
+    >
+      <!-- HEADER -->
+      <div class="p-8 pb-0 text-center">
+        <h1 class="text-3xl font-black text-[#2874f0] tracking-tight">
+          TradeHub
+        </h1>
+        <p
+          class="text-gray-400 text-sm mt-1 uppercase tracking-widest font-bold"
+        >
+          Secure Login
+        </p>
+      </div>
+
+      <!-- FORM -->
+      <div class="p-8">
+        <form id="loginForm" class="space-y-6">
+          <div class="space-y-2">
+            <label class="text-xs font-extrabold text-gray-500 uppercase ml-1">
+              Registered Mobile Number
+            </label>
+
+            <div class="relative">
+              <span
+                class="absolute left-4 top-3.5 text-gray-400 font-bold border-r pr-3"
+              >
+                +91
+              </span>
+
+              <input
+                id="mobile"
+                type="text"
+                inputmode="numeric"
+                maxlength="10"
+                placeholder="Enter 10 digit number"
+                class="w-full pl-16 pr-4 py-3.5 border-2 border-gray-100 rounded-xl focus:border-[#2874f0] outline-none transition-all text-lg font-semibold tracking-wider"
+                required
+              />
+            </div>
+
+            <p id="errorMsg" class="text-red-500 text-sm hidden">
+              Please enter a valid 10-digit mobile number
+            </p>
+          </div>
+
+          <button
+            type="submit"
+            class="w-full bg-[#2874f0] text-white py-4 rounded-xl font-bold text-lg hover:bg-blue-700 active:scale-95 transition-all shadow-lg flex items-center justify-center"
+          >
+            Request OTP <i class="fa fa-shield-alt ml-2"></i>
+          </button>
+
+          <div class="flex justify-between items-center text-xs font-bold px-1">
+            <a href="#" class="text-gray-400 hover:text-[#2874f0]"
+              >Forgot Number?</a
+            >
+            <a href="#" class="text-gray-400 hover:text-[#2874f0]"
+              >Contact Support</a
+            >
+          </div>
+        </form>
+
+        <!-- FOOTER -->
+        <div class="mt-10 pt-6 border-t border-gray-100 text-center">
+          <p class="text-sm text-gray-500 font-medium">New to TradeHub?</p>
+          <a
+            href="register.html"
+            class="inline-block mt-2 text-[#2874f0] font-extrabold text-sm border-2 border-[#2874f0] px-6 py-2 rounded-lg hover:bg-[#2874f0] hover:text-white transition-all"
+          >
+            CREATE NEW ACCOUNT
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const form = document.getElementById("loginForm");
+      const mobileInput = document.getElementById("mobile");
+      const errorMsg = document.getElementById("errorMsg");
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        const mobile = mobileInput.value.trim();
+
+        if (!/^[6-9]\d{9}$/.test(mobile)) {
+          errorMsg.classList.remove("hidden");
+          return;
+        }
+
+        errorMsg.classList.add("hidden");
+
+        // Store for demo auth flow
+        sessionStorage.setItem("tradehub_mobile", mobile);
+
+        // Redirect to OTP
+        window.location.href = "otp.html";
+      });
+    </script>
+  </body>
+</html>

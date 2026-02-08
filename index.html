@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TradeHub | Enterprise Business Platform</title>
+
+    <style>
+      :root {
+        --primary-color: #0f172a; /* Deep corporate blue */
+        --accent-color: #2563eb; /* Bright action blue */
+        --text-dark: #1e293b;
+        --text-light: #64748b;
+        --bg-light: #f8fafc;
+        --white: #ffffff;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
+          Arial, sans-serif;
+        line-height: 1.6;
+        color: var(--text-dark);
+        background-color: var(--bg-light);
+      }
+      a {
+        text-decoration: none;
+        transition: all 0.3s ease;
+      }
+
+      /* Utilities */
+      .container {
+        width: 90%;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+      .btn {
+        display: inline-block;
+        padding: 12px 32px;
+        border-radius: 6px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+      .btn-primary {
+        background-color: var(--accent-color);
+        color: var(--white);
+        border: 2px solid var(--accent-color);
+      }
+      .btn-primary:hover {
+        background-color: #1d4ed8;
+        border-color: #1d4ed8;
+        box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+      }
+      .btn-outline {
+        background-color: transparent;
+        color: var(--white);
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        margin-left: 10px;
+      }
+      .btn-outline:hover {
+        background-color: var(--white);
+        color: var(--primary-color);
+        border-color: var(--white);
+      }
+
+      /* Header Navigation */
+      header {
+        background: var(--white);
+        box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+      }
+      nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1.2rem 0;
+      }
+      .logo {
+        font-size: 1.8rem;
+        font-weight: 800;
+        color: var(--primary-color);
+        letter-spacing: -1px;
+      }
+      .logo span {
+        color: var(--accent-color);
+      }
+      .nav-links a {
+        margin-left: 30px;
+        color: var(--text-dark);
+        font-weight: 500;
+        font-size: 0.95rem;
+      }
+      .nav-links a:hover {
+        color: var(--accent-color);
+      }
+      .nav-btn {
+        background: var(--primary-color);
+        color: var(--white) !important;
+        padding: 10px 24px;
+        border-radius: 6px;
+      }
+      .nav-btn:hover {
+        background: var(--accent-color);
+        box-shadow: 0 4px 10px rgba(37, 99, 235, 0.2);
+      }
+
+      /* Hero Section - The Big Impression */
+      .hero {
+        /* A sophisticated dark gradient background */
+        background: linear-gradient(
+          135deg,
+          var(--primary-color) 0%,
+          #1e3a8a 100%
+        );
+        color: var(--white);
+        padding: 140px 0 100px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+      /* Subtle background pattern for a tech feel */
+      .hero::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: radial-gradient(
+          rgba(255, 255, 255, 0.1) 1px,
+          transparent 1px
+        );
+        background-size: 40px 40px;
+        opacity: 0.5;
+      }
+      .hero-content {
+        position: relative;
+        z-index: 2;
+        max-width: 800px;
+        margin: 0 auto;
+      }
+      .hero h1 {
+        font-size: 3.5rem;
+        font-weight: 800;
+        line-height: 1.2;
+        margin-bottom: 20px;
+      }
+      .hero p {
+        font-size: 1.25rem;
+        color: rgba(255, 255, 255, 0.8);
+        margin-bottom: 40px;
+      }
+
+      /* Trust Badge Section */
+      .trust-badges {
+        background: var(--white);
+        padding: 30px 0;
+        border-bottom: 1px solid #e2e8f0;
+        text-align: center;
+      }
+      .trust-badges p {
+        font-weight: 600;
+        color: var(--text-light);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-size: 0.9rem;
+      }
+      .stats-grid {
+        display: flex;
+        justify-content: center;
+        gap: 50px;
+        margin-top: 20px;
+        flex-wrap: wrap;
+      }
+      .stat-item h4 {
+        font-size: 1.5rem;
+        color: var(--primary-color);
+        font-weight: 800;
+      }
+      .stat-item span {
+        color: var(--text-light);
+        font-size: 0.9rem;
+      }
+
+      /* Features Section */
+      .features-section {
+        padding: 100px 0;
+        background: var(--bg-light);
+      }
+      .section-header {
+        text-align: center;
+        margin-bottom: 60px;
+      }
+      .section-header h2 {
+        font-size: 2.5rem;
+        color: var(--primary-color);
+        margin-bottom: 15px;
+      }
+      .section-header p {
+        color: var(--text-light);
+        max-width: 600px;
+        margin: 0 auto;
+        font-size: 1.1rem;
+      }
+
+      .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+      }
+      .feature-card {
+        background: var(--white);
+        padding: 40px;
+        border-radius: 12px;
+        border: 1px solid #e2e8f0;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+      }
+      .feature-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+        border-color: transparent;
+      }
+      /* A small accent line on top of cards */
+      .feature-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 4px;
+        background: var(--accent-color);
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.3s ease;
+      }
+      .feature-card:hover::before {
+        transform: scaleX(1);
+      }
+
+      .feature-icon {
+        width: 60px;
+        height: 60px;
+        background: rgba(37, 99, 235, 0.1);
+        color: var(--accent-color);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.8rem;
+        margin-bottom: 25px;
+      }
+      .feature-card h3 {
+        font-size: 1.4rem;
+        margin-bottom: 15px;
+        color: var(--primary-color);
+      }
+      .feature-card p {
+        color: var(--text-light);
+        margin-bottom: 25px;
+      }
+      .feature-link {
+        color: var(--accent-color);
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+      }
+      .feature-link::after {
+        content: "→";
+        margin-left: 8px;
+        transition: margin 0.3s ease;
+      }
+      .feature-link:hover::after {
+        margin-left: 12px;
+      }
+
+      /* Footer */
+      footer {
+        background: var(--primary-color);
+        color: rgba(255, 255, 255, 0.7);
+        padding: 80px 0 30px;
+      }
+      .footer-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 40px;
+        margin-bottom: 60px;
+      }
+      .footer-col h5 {
+        color: var(--white);
+        font-size: 1.1rem;
+        margin-bottom: 25px;
+      }
+      .footer-col a {
+        display: block;
+        color: rgba(255, 255, 255, 0.7);
+        margin-bottom: 12px;
+      }
+      .footer-col a:hover {
+        color: var(--white);
+      }
+      .footer-bottom {
+        text-align: center;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        padding-top: 30px;
+        font-size: 0.9rem;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav class="container">
+        <div class="logo">Trade<span>Hub</span></div>
+        <div class="nav-links">
+          <a href="seller-central/portal/home/index.html">Seller Central</a>
+          <a href="platform/governance/policies.html">Platform Policies</a>
+          <a href="seller-central/portal/support/help.html">Support</a>
+          <a href="platform/identity/auth/login.html">Log In</a>
+          <a href="platform/identity/auth/register.html" class="nav-btn"
+            >Create Account</a
+          >
+        </div>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="container hero-content">
+        <h1>Powering Modern B2B Commerce</h1>
+        <p>
+          The all-in-one platform to manage inventory, secure transactions, and
+          scale your business operations globally. Built for enterprise growth.
+        </p>
+        <div>
+          <a href="platform/identity/auth/register.html" class="btn btn-primary"
+            >Get Started for Free</a
+          >
+          <a href="#features" class="btn btn-outline">Explore Platform</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="trust-badges">
+      <div class="container">
+        <p>Trusted by leading businesses worldwide</p>
+        <div class="stats-grid">
+          <div class="stat-item">
+            <h4>$5B+</h4>
+            <span>Transactions Processed</span>
+          </div>
+          <div class="stat-item">
+            <h4>50K+</h4>
+            <span>Active Sellers</span>
+          </div>
+          <div class="stat-item">
+            <h4>99.99%</h4>
+            <span>Uptime SLA</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="features-section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Enterprise-Grade Capabilities</h2>
+          <p>
+            Everything you need to run a sophisticated trading operation,
+            integrated into one secure hub.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon">📦</div>
+            <h3>Smart Inventory</h3>
+            <p>
+              Real-time stock tracking, multi-warehouse management, and
+              automated low-stock alerts to prevent stockouts.
+            </p>
+            <a
+              href="seller-central/portal/catalog/inventory/stock-management.html"
+              class="feature-link"
+              >Explore Inventory</a
+            >
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">🛡️</div>
+            <h3>Bank-Grade Security</h3>
+            <p>
+              Protect your data with advanced 2FA, role-based access controls
+              (RBAC), and comprehensive audit logs.
+            </p>
+            <a href="platform/security/2fa-config.html" class="feature-link"
+              >View Security</a
+            >
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">📈</div>
+            <h3>Growth Insights</h3>
+            <p>
+              Unlock actionable insights with detailed sales analytics,
+              conversion tracking, and performance reports.
+            </p>
+            <a
+              href="seller-central/portal/growth/insights/sales-analytics.html"
+              class="feature-link"
+              >See Analytics</a
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-col">
+            <div class="logo" style="color: white; margin-bottom: 20px">
+              Trade<span>Hub</span>
+            </div>
+            <p>
+              The complete ecosystem for modern business trade and management.
+            </p>
+          </div>
+          <div class="footer-col">
+            <h5>Platform</h5>
+            <a href="seller-central/portal/home/index.html">Seller Portal</a>
+            <a href="#">Admin Console</a>
+            <a
+              href="seller-central/portal/catalog/inventory/stock-management.html"
+              >Inventory</a
+            >
+          </div>
+          <div class="footer-col">
+            <h5>Governance</h5>
+            <a href="platform/governance/policies.html">Policies</a>
+            <a href="platform/governance/compliance.html">Compliance</a>
+            <a href="platform/governance/audit-logs.html">Audit Logs</a>
+          </div>
+          <div class="footer-col">
+            <h5>Support</h5>
+            <a href="seller-central/portal/support/help.html">Help Center</a>
+            <a href="#">Contact Us</a>
+            <a href="#">API Docs</a>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>
+            &copy; 2026 TradeHub Inc. All rights reserved. An Enterprise
+            Solution.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="assets/js/app.js"></script>
+  </body>
+</html>

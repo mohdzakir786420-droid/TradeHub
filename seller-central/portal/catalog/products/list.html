@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TradeHub | My Inventory</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+  </head>
+
+  <body class="bg-[#f4f7fe] min-h-screen">
+    <main class="p-8">
+      <!-- HEADER -->
+      <div class="flex justify-between items-end mb-8">
+        <div>
+          <h2 class="text-3xl font-black text-gray-800">My Inventory</h2>
+          <p class="text-gray-500 font-medium">
+            Manage your new and refurbished listings
+          </p>
+        </div>
+        <a
+          href="add.html"
+          class="bg-[#2874f0] text-white px-6 py-3 rounded-2xl font-bold shadow-lg hover:bg-blue-700"
+        >
+          <i class="fa fa-plus mr-2"></i> Add New Product
+        </a>
+      </div>
+
+      <!-- SEARCH + FILTER -->
+      <div class="bg-white p-4 rounded-2xl shadow-sm border mb-6 flex gap-4">
+        <input
+          id="searchInput"
+          type="text"
+          placeholder="Search by SKU or Name"
+          class="flex-1 px-4 py-3 bg-gray-50 rounded-xl font-semibold outline-none"
+        />
+
+        <select
+          id="conditionFilter"
+          class="px-4 py-3 bg-gray-50 rounded-xl font-bold text-gray-600"
+        >
+          <option value="ALL">All Conditions</option>
+          <option value="NEW">New</option>
+          <option value="REFURBISHED">Refurbished</option>
+        </select>
+      </div>
+
+      <!-- TABLE -->
+      <div class="bg-white rounded-3xl shadow-sm border overflow-hidden">
+        <table class="w-full">
+          <thead class="bg-gray-50 border-b">
+            <tr>
+              <th class="px-6 py-4 text-xs text-gray-400">Product</th>
+              <th class="px-6 py-4 text-xs text-gray-400">Condition</th>
+              <th class="px-6 py-4 text-xs text-gray-400">Price</th>
+              <th class="px-6 py-4 text-xs text-gray-400">Stock</th>
+              <th class="px-6 py-4 text-xs text-gray-400 text-center">
+                Actions
+              </th>
+            </tr>
+          </thead>
+          <tbody id="inventoryTable"></tbody>
+        </table>
+      </div>
+    </main>
+
+    <!-- SERVICES -->
+    <script src="/services/api-client.js"></script>
+    <script src="/services/catalog.service.js"></script>
+    <script src="/services/inventory.service.js"></script>
+
+    <script>
+      /* =========================
+         INVENTORY PAGE CONTROLLER
+      ========================= */
+
+      let products = [];
+
+      async function loadInventory() {
+        products = await catalogService.getProductsList();
+        renderTable(products);
+      }
+
+      function renderTable(data) {
+        const table = document.getElementById("inventoryTable");
+        table.innerHTML = "";
+
+        data.forEach((p) => {
+          const lowStock = p.stock <= 5;
+
+          table.innerHTML += `
+            <tr class="hover:bg-blue-50">
+              <td class="px-6 py-5">
+                <p class="font-bold">${p.name}</p>
+                <p class="text-xs font-mono text-gray-400">SKU: ${p.sku}</p>
+              </td>
+
+              <td class="px-6 py-5">
+                <span class="px-3 py-1 rounded-full text-xs font-black
+                  ${p.condition === "NEW" ? "bg-green-100 text-green-700" : "bg-blue-100 text-blue-700"}">
+                  ${p.condition}
+                </span>
+              </td>
+
+              <td class="px-6 py-5 font-black">₹ ${p.price}</td>
+
+              <td class="px-6 py-5">
+                <span class="font-bold ${lowStock ? "text-orange-600" : "text-green-700"}">
+                  ${p.stock} Units
+                </span>
+              </td>
+
+              <td class="px-6 py-5 text-center space-x-2">
+                <button onclick="editProduct('${p.id}')" class="w-8 h-8 bg-gray-100 rounded hover:bg-blue-600 hover:text-white">
+                  <i class="fa fa-edit"></i>
+                </button>
+                <button onclick="deleteProduct('${p.id}')" class="w-8 h-8 bg-gray-100 rounded hover:bg-red-500 hover:text-white">
+                  <i class="fa fa-trash"></i>
+                </button>
+              </td>
+            </tr>`;
+        });
+      }
+
+      /* SEARCH */
+      document.getElementById("searchInput").addEventListener("input", (e) => {
+        const q = e.target.value.toLowerCase();
+        renderTable(
+          products.filter(
+            (p) =>
+              p.name.toLowerCase().includes(q) ||
+              p.sku.toLowerCase().includes(q),
+          ),
+        );
+      });
+
+      /* FILTER */
+      document
+        .getElementById("conditionFilter")
+        .addEventListener("change", (e) => {
+          const val = e.target.value;
+          renderTable(
+            val === "ALL"
+              ? products
+              : products.filter((p) => p.condition === val),
+          );
+        });
+
+      /* ACTIONS */
+      function editProduct(id) {
+        window.location.href = `edit.html?id=${id}`;
+      }
+
+      async function deleteProduct(id) {
+        if (!confirm("Delete this product?")) return;
+        try {
+          await catalogService.archiveProduct(id);
+          loadInventory();
+        } catch (err) {
+          console.error("Failed to delete product:", err);
+          alert("Failed to delete product. Please try again.");
+        }
+      }
+
+      /* INIT */
+      loadInventory();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TradeHub | Transaction Passbook</title>
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+
+    <!-- Custom Config -->
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              credit: "#16a34a",
+              debit: "#dc2626",
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+
+  <body class="bg-[#f8fafc] min-h-screen text-gray-800">
+    <!-- PAGE WRAPPER -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-8 py-10">
+      <!-- HEADER -->
+      <header
+        class="flex flex-col md:flex-row md:items-center md:justify-between gap-6 mb-10"
+      >
+        <div>
+          <h1 class="text-3xl font-black tracking-tight">
+            Transaction History
+          </h1>
+          <p class="text-sm text-gray-500 font-medium">
+            Complete credit & debit record of your TradeHub account
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-3">
+          <input
+            type="date"
+            class="bg-white px-4 py-2 rounded-xl border border-gray-200 text-xs font-bold outline-none focus:ring-2 focus:ring-blue-500"
+          />
+
+          <button
+            class="bg-white border border-gray-200 px-4 py-2 rounded-xl text-xs font-bold hover:bg-gray-50 transition"
+          >
+            <i class="fa fa-filter mr-2"></i>Filter
+          </button>
+        </div>
+      </header>
+
+      <!-- TABLE CARD -->
+      <section
+        class="bg-white rounded-[2.2rem] shadow-sm border border-gray-100 overflow-hidden"
+      >
+        <!-- TABLE WRAPPER (mobile safe) -->
+        <div class="overflow-x-auto">
+          <table class="min-w-full text-left">
+            <!-- TABLE HEAD -->
+            <thead class="bg-gray-50 border-b border-gray-100">
+              <tr>
+                <th
+                  class="px-6 py-4 text-[10px] font-black uppercase tracking-widest text-gray-400"
+                >
+                  Date & Time
+                </th>
+                <th
+                  class="px-6 py-4 text-[10px] font-black uppercase tracking-widest text-gray-400"
+                >
+                  Reference
+                </th>
+                <th
+                  class="px-6 py-4 text-[10px] font-black uppercase tracking-widest text-gray-400"
+                >
+                  Type
+                </th>
+                <th
+                  class="px-6 py-4 text-[10px] font-black uppercase tracking-widest text-gray-400"
+                >
+                  Amount
+                </th>
+                <th
+                  class="px-6 py-4 text-[10px] font-black uppercase tracking-widest text-gray-400"
+                >
+                  Balance Impact
+                </th>
+              </tr>
+            </thead>
+
+            <!-- TABLE BODY -->
+            <tbody class="divide-y divide-gray-50 text-sm font-medium">
+              <!-- CREDIT -->
+              <tr class="hover:bg-green-50/20 transition">
+                <td class="px-6 py-5 text-xs text-gray-500">
+                  10 Feb 2026, 02:45 PM
+                </td>
+
+                <td class="px-6 py-5 font-black">
+                  #TH-99281
+                  <span class="block text-[9px] text-gray-400 font-bold">
+                    Sale Payment
+                  </span>
+                </td>
+
+                <td class="px-6 py-5">
+                  <span
+                    class="px-3 py-1 rounded-lg text-[10px] font-black bg-green-50 text-credit"
+                  >
+                    CREDIT
+                  </span>
+                </td>
+
+                <td class="px-6 py-5 font-black">₹ 1,24,999</td>
+
+                <td class="px-6 py-5 font-black text-credit">+ ₹ 1,24,999</td>
+              </tr>
+
+              <!-- DEBIT -->
+              <tr class="hover:bg-red-50/20 transition">
+                <td class="px-6 py-5 text-xs text-gray-500">
+                  10 Feb 2026, 02:46 PM
+                </td>
+
+                <td class="px-6 py-5 font-black">
+                  #FEE-99281
+                  <span class="block text-[9px] text-gray-400 font-bold">
+                    TradeHub Commission
+                  </span>
+                </td>
+
+                <td class="px-6 py-5">
+                  <span
+                    class="px-3 py-1 rounded-lg text-[10px] font-black bg-red-50 text-debit"
+                  >
+                    DEBIT
+                  </span>
+                </td>
+
+                <td class="px-6 py-5 font-black">₹ 6,250</td>
+
+                <td class="px-6 py-5 font-black text-debit">− ₹ 6,250</td>
+              </tr>
+
+              <!-- DEBIT -->
+              <tr class="hover:bg-red-50/20 transition">
+                <td class="px-6 py-5 text-xs text-gray-500">
+                  10 Feb 2026, 05:00 PM
+                </td>
+
+                <td class="px-6 py-5 font-black">
+                  #LOG-99281
+                  <span class="block text-[9px] text-gray-400 font-bold">
+                    Regional Logistics
+                  </span>
+                </td>
+
+                <td class="px-6 py-5">
+                  <span
+                    class="px-3 py-1 rounded-lg text-[10px] font-black bg-red-50 text-debit"
+                  >
+                    DEBIT
+                  </span>
+                </td>
+
+                <td class="px-6 py-5 font-black">₹ 850</td>
+
+                <td class="px-6 py-5 font-black text-debit">− ₹ 850</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

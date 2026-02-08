@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TradeHub | Bulk Pricing Setup</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+  </head>
+
+  <body class="bg-[#f8fafc] min-h-screen pb-20">
+    <header
+      class="bg-white border-b px-8 py-5 flex justify-between items-center sticky top-0 z-20 shadow-sm"
+    >
+      <h1 class="text-xl font-black">Bulk Pricing Engine</h1>
+      <button
+        onclick="savePolicy()"
+        class="px-6 py-2.5 rounded-xl bg-gray-900 text-white font-bold"
+      >
+        Save Pricing Policy
+      </button>
+    </header>
+
+    <main class="max-w-4xl mx-auto mt-12 px-4">
+      <div class="bg-white rounded-3xl shadow-sm border p-8 space-y-6">
+        <div class="flex justify-between items-center">
+          <h3 class="font-black">Samsung Galaxy S24 Ultra</h3>
+          <p class="text-blue-600 font-bold">
+            Base Price: ₹ <span id="basePrice">124999</span>
+          </p>
+        </div>
+
+        <div id="tiers" class="space-y-6"></div>
+
+        <div
+          class="grid grid-cols-12 gap-6 items-end border-2 border-dashed rounded-3xl p-6"
+        >
+          <div class="col-span-4">
+            <label class="text-[10px] font-black text-gray-400 uppercase"
+              >Min Qty</label
+            >
+            <input
+              id="qtyInput"
+              type="number"
+              class="w-full px-4 py-3 bg-gray-50 rounded-2xl font-bold"
+            />
+          </div>
+          <div class="col-span-4">
+            <label class="text-[10px] font-black text-gray-400 uppercase"
+              >Price / Unit</label
+            >
+            <input
+              id="priceInput"
+              type="number"
+              class="w-full px-4 py-3 bg-gray-50 rounded-2xl font-bold"
+            />
+          </div>
+          <div class="col-span-4">
+            <button
+              onclick="addTier()"
+              class="w-full py-3 rounded-2xl bg-blue-600 text-white font-bold"
+            >
+              <i class="fa fa-plus-circle mr-2"></i>Add Tier
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script>
+      /* ===============================
+   BULK PRICING ENGINE
+================================ */
+
+      const basePrice = 124999;
+      const maxTiers = 5;
+      let pricingTiers = [];
+
+      function addTier() {
+        const qty = Number(document.getElementById("qtyInput").value);
+        const price = Number(document.getElementById("priceInput").value);
+
+        if (!qty || !price) return alert("Enter quantity & price");
+        if (price >= basePrice)
+          return alert("Price must be lower than base price");
+        if (pricingTiers.length >= maxTiers)
+          return alert("Max 5 tiers allowed");
+
+        if (pricingTiers.some((t) => qty <= t.qty)) {
+          return alert("Quantity must be higher than previous tier");
+        }
+
+        const discount = (((basePrice - price) / basePrice) * 100).toFixed(1);
+
+        pricingTiers.push({ qty, price, discount });
+        renderTiers();
+
+        document.getElementById("qtyInput").value = "";
+        document.getElementById("priceInput").value = "";
+      }
+
+      function renderTiers() {
+        const container = document.getElementById("tiers");
+        container.innerHTML = "";
+
+        pricingTiers.forEach((tier, i) => {
+          container.innerHTML += `
+      <div class="grid grid-cols-12 gap-6 bg-blue-50 p-6 rounded-3xl">
+        <div class="col-span-4 font-bold">${tier.qty}+ Units</div>
+        <div class="col-span-4 font-bold">₹ ${tier.price}</div>
+        <div class="col-span-3 font-black text-green-600">${tier.discount}% OFF</div>
+        <div class="col-span-1 text-right">
+          <button onclick="removeTier(${i})" class="text-red-500"><i class="fa fa-trash"></i></button>
+        </div>
+      </div>
+    `;
+        });
+      }
+
+      function removeTier(index) {
+        pricingTiers.splice(index, 1);
+        renderTiers();
+      }
+
+      function savePolicy() {
+        const payload = {
+          productId: "TH-ELC-001",
+          basePrice,
+          tiers: pricingTiers,
+        };
+
+        console.log("READY FOR BACKEND:", payload);
+        alert("Pricing policy saved (check console)");
+      }
+    </script>
+  </body>
+</html>

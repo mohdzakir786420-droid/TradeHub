@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TradeHub | Coupon Intelligence</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+  </head>
+
+  <body class="bg-[#f8fafc] min-h-screen">
+    <main class="max-w-7xl mx-auto p-8 space-y-12">
+      <!-- HEADER -->
+      <div class="flex flex-col md:flex-row justify-between gap-6">
+        <div>
+          <h1 class="text-3xl font-black text-gray-900">
+            Voucher & Coupon Intelligence
+          </h1>
+          <p class="text-sm text-gray-500">
+            Discounts that convert — without killing margins.
+          </p>
+        </div>
+
+        <button
+          class="bg-[#2874f0] text-white px-7 py-3 rounded-2xl font-black text-sm shadow-lg hover:bg-blue-700 flex items-center gap-2"
+        >
+          <i class="fa fa-plus-circle"></i> Create Smart Coupon
+        </button>
+      </div>
+
+      <!-- STATS -->
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="bg-white p-6 rounded-[2rem] border shadow-sm">
+          <p class="text-[10px] font-black text-gray-400 uppercase">
+            Active Coupons
+          </p>
+          <h3 class="text-2xl font-black">12</h3>
+          <p class="text-[10px] text-green-600 font-bold mt-1">
+            High buyer engagement
+          </p>
+        </div>
+
+        <div class="bg-white p-6 rounded-[2rem] border shadow-sm">
+          <p class="text-[10px] font-black text-gray-400 uppercase">
+            Total Redemptions
+          </p>
+          <h3 class="text-2xl font-black">1,840</h3>
+          <p class="text-[10px] text-orange-500 font-bold mt-1">
+            Watch overuse
+          </p>
+        </div>
+
+        <div class="bg-gray-900 p-6 rounded-[2rem] text-white shadow-xl">
+          <p class="text-[10px] font-black opacity-60 uppercase">
+            Revenue via Coupons
+          </p>
+          <h3 class="text-2xl font-black">₹8,45,000</h3>
+          <p class="text-[10px] text-blue-400 font-bold mt-1">
+            Net positive impact
+          </p>
+        </div>
+      </div>
+
+      <!-- COUPON CARD -->
+      <div
+        class="bg-white rounded-[2.5rem] p-8 border shadow-sm relative overflow-hidden"
+      >
+        <!-- Health Badge -->
+        <div
+          class="absolute top-6 right-6 px-3 py-1 rounded-full bg-orange-100 text-orange-700 text-[9px] font-black uppercase"
+        >
+          Near Limit
+        </div>
+
+        <div class="flex items-start justify-between mb-6">
+          <span
+            class="bg-blue-600 text-white px-4 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest"
+          >
+            Active Coupon
+          </span>
+          <button class="text-gray-400 hover:text-gray-800">
+            <i class="fa fa-ellipsis-h"></i>
+          </button>
+        </div>
+
+        <div class="flex flex-col md:flex-row gap-6 items-center">
+          <div
+            class="border-2 border-dashed border-blue-300 px-8 py-5 rounded-2xl bg-blue-50 text-center hover:bg-blue-100 transition cursor-pointer"
+          >
+            <p class="text-2xl font-black text-blue-700 font-mono">BHARAT20</p>
+            <p class="text-[9px] font-black text-blue-500 uppercase mt-1">
+              Click to Copy
+            </p>
+          </div>
+
+          <div>
+            <h4 class="text-lg font-black">20% Flat Discount</h4>
+            <p class="text-xs text-gray-500">Smartphones above ₹10,000</p>
+
+            <div class="mt-4 flex items-center gap-4 text-xs font-bold">
+              <span class="text-gray-700">Used: <b>452 / 500</b></span>
+              <span class="text-red-500">⚠ Only 48 left</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- AI Insight -->
+        <div
+          class="mt-8 bg-green-50 border border-green-100 p-4 rounded-2xl flex gap-3"
+        >
+          <i class="fa fa-lightbulb text-green-500 mt-0.5"></i>
+          <p class="text-xs text-green-800 font-medium">
+            <b>Insight:</b> This coupon increases conversion by 22% but reduces
+            margin by 6%. Consider stopping at 480 uses or lowering discount to
+            15%.
+          </p>
+        </div>
+
+        <!-- ACTIONS -->
+        <div class="mt-8 flex justify-between items-center border-t pt-6">
+          <p class="text-[10px] font-bold text-gray-400 uppercase">
+            Expires: 15 Feb 2026
+          </p>
+          <div class="flex gap-4">
+            <button
+              class="text-blue-600 text-[10px] font-black uppercase hover:underline"
+            >
+              Duplicate
+            </button>
+            <button
+              class="text-red-500 text-[10px] font-black uppercase hover:underline"
+            >
+              Deactivate
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

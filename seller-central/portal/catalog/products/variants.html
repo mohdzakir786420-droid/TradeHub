@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TradeHub | Product Variants</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+  </head>
+
+  <body class="bg-[#f4f7fe] min-h-screen">
+    <header
+      class="bg-white border-b px-8 py-4 flex justify-between items-center shadow-sm sticky top-0 z-10"
+    >
+      <h1 class="text-lg font-black">Manage Variants</h1>
+      <button
+        onclick="saveVariants()"
+        class="bg-[#2874f0] text-white px-6 py-2 rounded-xl font-bold text-sm"
+      >
+        Save All Variants
+      </button>
+    </header>
+
+    <main class="max-w-5xl mx-auto mt-10 px-4">
+      <!-- ATTRIBUTE INPUT -->
+      <div class="bg-white p-8 rounded-3xl shadow-sm border mb-8">
+        <div class="flex gap-4">
+          <select
+            id="attributeType"
+            class="flex-1 px-4 py-3 bg-gray-50 rounded-xl font-semibold"
+          >
+            <option value="Storage">Storage</option>
+            <option value="Color">Color</option>
+            <option value="Grade">Grade</option>
+          </select>
+          <input
+            id="attributeValues"
+            type="text"
+            placeholder="Comma separated values"
+            class="flex-1 px-4 py-3 bg-gray-50 rounded-xl font-semibold"
+          />
+          <button
+            onclick="generateVariants()"
+            class="bg-gray-800 text-white px-6 rounded-xl font-bold"
+          >
+            Generate SKUs
+          </button>
+        </div>
+      </div>
+
+      <!-- VARIANT TABLE -->
+      <div class="bg-white rounded-3xl shadow-sm border overflow-hidden">
+        <table class="w-full">
+          <thead class="bg-gray-50">
+            <tr>
+              <th class="px-6 py-3 text-[10px] uppercase">Variant</th>
+              <th class="px-6 py-3 text-[10px] uppercase">SKU</th>
+              <th class="px-6 py-3 text-[10px] uppercase">Price</th>
+              <th class="px-6 py-3 text-[10px] uppercase">Stock</th>
+              <th class="px-6 py-3 text-[10px] uppercase">Status</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="variantTable" class="divide-y"></tbody>
+        </table>
+      </div>
+    </main>
+
+    <script>
+      /* ===============================
+   VARIANT ENGINE
+================================ */
+
+      const productCode = "TH-IP13-RFB";
+      let attributes = {};
+      let variants = [];
+
+      function generateVariants() {
+        const type = document.getElementById("attributeType").value;
+        const values = document
+          .getElementById("attributeValues")
+          .value.split(",")
+          .map((v) => v.trim())
+          .filter(Boolean);
+
+        if (!values.length) return alert("Enter values");
+
+        attributes[type] = values;
+        buildCombinations();
+      }
+
+      function buildCombinations() {
+        const keys = Object.keys(attributes);
+        if (!keys.length) return;
+
+        variants = cartesian(keys.map((k) => attributes[k])).map((combo) => {
+          const label = combo.join(" / ");
+          return {
+            label,
+            sku: generateSKU(combo),
+            price: 0,
+            stock: 0,
+            active: true,
+          };
+        });
+
+        renderVariants();
+      }
+
+      function cartesian(arr) {
+        return arr.reduce(
+          (a, b) => a.flatMap((d) => b.map((e) => [...d, e])),
+          [[]],
+        );
+      }
+
+      function generateSKU(combo) {
+        return (
+          productCode + "-" + combo.map((v) => v[0].toUpperCase()).join("")
+        );
+      }
+
+      function renderVariants() {
+        const table = document.getElementById("variantTable");
+        table.innerHTML = "";
+
+        variants.forEach((v, i) => {
+          table.innerHTML += `
+    <tr>
+      <td class="px-6 py-4 font-bold text-sm">${v.label}</td>
+      <td class="px-6 py-4">
+        <input value="${v.sku}" class="bg-gray-100 px-2 py-1 rounded text-xs font-mono">
+      </td>
+      <td class="px-6 py-4">
+        <input type="number" onchange="variants[${i}].price=this.value"
+          class="w-24 bg-gray-50 px-2 py-1 rounded font-bold">
+      </td>
+      <td class="px-6 py-4">
+        <input type="number" onchange="variants[${i}].stock=this.value"
+          class="w-16 bg-gray-50 px-2 py-1 rounded font-bold">
+      </td>
+      <td class="px-6 py-4">
+        <input type="checkbox" checked onchange="variants[${i}].active=this.checked">
+      </td>
+      <td class="px-6 py-4 text-red-500 cursor-pointer"
+        onclick="removeVariant(${i})">
+        <i class="fa fa-trash"></i>
+      </td>
+    </tr>`;
+        });
+      }
+
+      function removeVariant(i) {
+        variants.splice(i, 1);
+        renderVariants();
+      }
+
+      function saveVariants() {
+        const payload = {
+          productId: "IPH13-RFB",
+          variants,
+        };
+        console.log("READY FOR BACKEND:", payload);
+        alert("Variants saved (check console)");
+      }
+    </script>
+  </body>
+</html>

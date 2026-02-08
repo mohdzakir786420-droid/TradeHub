@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TradeHub | Help Center</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+  </head>
+  <body class="bg-gray-50 min-h-screen pb-20">
+    <main class="max-w-6xl mx-auto p-6 md:p-12">
+      <!-- Hero / Search -->
+      <div class="text-center mb-16">
+        <h1
+          class="text-4xl md:text-5xl font-extrabold text-gray-900 tracking-tight mb-4"
+        >
+          How can we help you?
+        </h1>
+        <p class="text-sm md:text-base text-gray-500 font-medium">
+          Search our guides, policies, or common issues quickly.
+        </p>
+        <div class="relative max-w-2xl mx-auto mt-8">
+          <i
+            class="fa fa-search absolute left-6 top-5 text-gray-300 text-lg"
+          ></i>
+          <input
+            type="text"
+            placeholder="Search for guides, policies, or issues..."
+            class="w-full pl-16 pr-8 py-5 bg-white shadow-xl shadow-blue-100 rounded-[2rem] border-2 border-transparent focus:border-blue-500 outline-none font-bold text-gray-800 text-sm md:text-base transition-all"
+          />
+        </div>
+      </div>
+
+      <!-- Category Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+        <div
+          class="bg-white p-8 rounded-[3rem] shadow-lg border border-gray-100 hover:shadow-xl hover:border-blue-500 transition-all cursor-pointer"
+        >
+          <div
+            class="w-12 h-12 bg-blue-50 text-blue-600 rounded-2xl flex items-center justify-center text-xl mb-6"
+          >
+            <i class="fa fa-rocket"></i>
+          </div>
+          <h4 class="font-black text-gray-900 mb-2 text-lg md:text-xl">
+            Getting Started
+          </h4>
+          <p
+            class="text-xs md:text-sm text-gray-500 font-medium leading-relaxed"
+          >
+            Learn how to list your first refurbished product and set up your
+            warehouse.
+          </p>
+        </div>
+        <div
+          class="bg-white p-8 rounded-[3rem] shadow-lg border border-gray-100 hover:shadow-xl hover:border-green-500 transition-all cursor-pointer"
+        >
+          <div
+            class="w-12 h-12 bg-green-50 text-green-600 rounded-2xl flex items-center justify-center text-xl mb-6"
+          >
+            <i class="fa fa-wallet"></i>
+          </div>
+          <h4 class="font-black text-gray-900 mb-2 text-lg md:text-xl">
+            Payments & Tax
+          </h4>
+          <p
+            class="text-xs md:text-sm text-gray-500 font-medium leading-relaxed"
+          >
+            Understanding settlement cycles, GST reports, and bank verification.
+          </p>
+        </div>
+        <div
+          class="bg-white p-8 rounded-[3rem] shadow-lg border border-gray-100 hover:shadow-xl hover:border-orange-500 transition-all cursor-pointer"
+        >
+          <div
+            class="w-12 h-12 bg-orange-50 text-orange-600 rounded-2xl flex items-center justify-center text-xl mb-6"
+          >
+            <i class="fa fa-truck-moving"></i>
+          </div>
+          <h4 class="font-black text-gray-900 mb-2 text-lg md:text-xl">
+            Returns & RTO
+          </h4>
+          <p
+            class="text-xs md:text-sm text-gray-500 font-medium leading-relaxed"
+          >
+            Policies for handling buyer returns and non-delivery shipments.
+          </p>
+        </div>
+      </div>
+
+      <!-- Call to Action -->
+      <div
+        class="bg-gradient-to-r from-blue-900 to-indigo-900 rounded-[3rem] p-10 text-white flex flex-col md:flex-row items-center justify-between shadow-lg"
+      >
+        <div class="mb-6 md:mb-0">
+          <h3 class="text-2xl md:text-3xl font-black mb-2">
+            Didn't find your answer?
+          </h3>
+          <p class="text-sm md:text-base opacity-70 font-medium">
+            Our account managers are available Mon-Sat (10AM - 7PM).
+          </p>
+        </div>
+        <div class="flex space-x-4">
+          <button
+            class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-2xl font-black text-xs md:text-sm uppercase tracking-widest shadow-xl transition-all"
+          >
+            Contact Us
+          </button>
+          <button
+            class="bg-white/10 hover:bg-white/20 text-white px-8 py-3 rounded-2xl font-black text-xs md:text-sm uppercase tracking-widest border border-white/20 transition-all"
+          >
+            Read FAQs
+          </button>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

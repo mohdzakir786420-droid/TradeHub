@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TradeHub | Returns Management</title>
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+  </head>
+  <body class="bg-[#f8fafc] min-h-screen pb-24">
+    <main class="max-w-7xl mx-auto p-8">
+      <!-- HEADER -->
+      <header class="flex justify-between items-end mb-10">
+        <div>
+          <h1 class="text-3xl font-black text-gray-900">Returns & RMAs</h1>
+          <p class="text-sm text-gray-500 font-medium">
+            Manage customer returns and quality checks for your listings
+          </p>
+        </div>
+
+        <div
+          class="bg-orange-50 px-6 py-3 rounded-2xl border border-orange-100"
+        >
+          <p class="text-[10px] font-black text-orange-600 uppercase">
+            Return Rate
+          </p>
+          <p class="text-lg font-black text-gray-800">
+            2.4% <span class="text-[10px] text-green-600">↓ Healthy</span>
+          </p>
+        </div>
+      </header>
+
+      <!-- TABS -->
+      <nav class="flex space-x-8 border-b border-gray-100 mb-8 overflow-x-auto">
+        <button class="tab-btn active">Pending Action</button>
+        <button class="tab-btn">In-Transit</button>
+        <button class="tab-btn">QC Failed</button>
+        <button class="tab-btn">Completed</button>
+      </nav>
+
+      <!-- RETURNS LIST -->
+      <section class="space-y-6" id="returnsContainer">
+        <!-- RETURN CARD -->
+        <article class="return-card" data-id="RET-7721">
+          <div class="flex flex-wrap md:flex-nowrap justify-between gap-6">
+            <!-- PRODUCT -->
+            <div class="flex items-start space-x-6 flex-1">
+              <div
+                class="w-20 h-20 bg-gray-50 rounded-2xl border flex items-center justify-center relative"
+              >
+                <i class="fa fa-undo-alt text-gray-300 text-xl"></i>
+                <span
+                  class="absolute -top-2 -right-2 bg-orange-500 text-white text-[8px] font-black px-2 py-1 rounded-full"
+                >
+                  Refurbished
+                </span>
+              </div>
+
+              <div>
+                <p class="text-[10px] font-black text-blue-600 uppercase">
+                  Return ID: #RET-7721
+                </p>
+                <h3 class="text-lg font-black text-gray-800">
+                  iPhone 13 – Grade A+ (Black)
+                </h3>
+
+                <p class="text-xs font-bold text-red-500 italic mt-2">
+                  Reason: Display flickering issue
+                </p>
+
+                <p class="text-[11px] text-gray-400 mt-1">
+                  Order #TH-99305 • Buyer: Rahul Kumar
+                </p>
+              </div>
+            </div>
+
+            <!-- STATUS -->
+            <div
+              class="flex flex-col items-center justify-center px-6 border-l"
+            >
+              <p class="text-[10px] font-black text-gray-400 uppercase">
+                Status
+              </p>
+              <span class="status-badge warning">Awaiting QC</span>
+            </div>
+
+            <!-- ACTIONS -->
+            <div class="flex flex-col justify-center space-y-2">
+              <button onclick="openImages()" class="primary-btn">
+                View Images (3)
+              </button>
+
+              <div class="flex space-x-2">
+                <button onclick="approveReturn(this)" class="success-btn">
+                  Approve
+                </button>
+                <button onclick="rejectReturn(this)" class="danger-btn">
+                  Reject
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <!-- IMAGE MODAL -->
+    <div
+      id="imageModal"
+      class="fixed inset-0 bg-black/60 hidden items-center justify-center z-50"
+    >
+      <div class="bg-white rounded-2xl p-6 w-[90%] max-w-md">
+        <h3 class="font-black mb-4">Return Images</h3>
+        <div class="grid grid-cols-3 gap-3 mb-4">
+          <div class="h-24 bg-gray-100 rounded"></div>
+          <div class="h-24 bg-gray-100 rounded"></div>
+          <div class="h-24 bg-gray-100 rounded"></div>
+        </div>
+        <button
+          onclick="closeImages()"
+          class="w-full bg-gray-900 text-white py-2 rounded-xl font-black"
+        >
+          Close
+        </button>
+      </div>
+    </div>
+
+    <!-- JS LOGIC -->
+    <script>
+      function approveReturn(btn) {
+        const card = btn.closest(".return-card");
+        updateStatus(card, "Approved", "success");
+      }
+
+      function rejectReturn(btn) {
+        const card = btn.closest(".return-card");
+        updateStatus(card, "Rejected", "danger");
+      }
+
+      function updateStatus(card, text, type) {
+        const badge = card.querySelector(".status-badge");
+        badge.textContent = text;
+        badge.className = `status-badge ${type}`;
+      }
+
+      function openImages() {
+        document.getElementById("imageModal").classList.remove("hidden");
+        document.getElementById("imageModal").classList.add("flex");
+      }
+
+      function closeImages() {
+        document.getElementById("imageModal").classList.add("hidden");
+      }
+    </script>
+
+    <!-- COMPONENT STYLES -->
+    <style>
+      .tab-btn {
+        padding-bottom: 1rem;
+        font-weight: 800;
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        color: #9ca3af;
+      }
+      .tab-btn.active {
+        color: #2563eb;
+        border-bottom: 4px solid #2563eb;
+      }
+      .return-card {
+        background: white;
+        border-radius: 2rem;
+        padding: 2rem;
+        border: 1px solid #f1f5f9;
+      }
+      .status-badge {
+        padding: 0.4rem 1rem;
+        border-radius: 9999px;
+        font-size: 10px;
+        font-weight: 900;
+        text-transform: uppercase;
+      }
+      .status-badge.warning {
+        background: #ffedd5;
+        color: #c2410c;
+      }
+      .status-badge.success {
+        background: #dcfce7;
+        color: #166534;
+      }
+      .status-badge.danger {
+        background: #fee2e2;
+        color: #991b1b;
+      }
+      .primary-btn {
+        background: #2874f0;
+        color: white;
+        padding: 0.6rem;
+        border-radius: 0.75rem;
+        font-weight: 900;
+        font-size: 0.75rem;
+      }
+      .success-btn {
+        flex: 1;
+        background: #ecfdf5;
+        color: #065f46;
+        font-weight: 900;
+        font-size: 10px;
+        padding: 0.5rem;
+        border-radius: 0.75rem;
+      }
+      .danger-btn {
+        flex: 1;
+        background: #fef2f2;
+        color: #7f1d1d;
+        font-weight: 900;
+        font-size: 10px;
+        padding: 0.5rem;
+        border-radius: 0.75rem;
+      }
+    </style>
+  </body>
+</html>

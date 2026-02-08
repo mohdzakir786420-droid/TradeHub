@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TradeHub Platform | Compliance & Tax Oversight</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+
+    <style>
+      .stat-card {
+        @apply bg-white p-8 rounded-[3rem] shadow-sm border border-slate-100;
+      }
+      .filter-btn {
+        @apply bg-white border border-slate-200 text-slate-600 px-6 py-3 rounded-2xl font-black text-[10px] uppercase tracking-widest transition;
+      }
+      .table-head {
+        @apply text-[10px] font-black uppercase tracking-widest text-slate-400;
+      }
+      .badge-success {
+        @apply bg-emerald-50 text-emerald-600 border border-emerald-100;
+      }
+    </style>
+  </head>
+
+  <body class="bg-[#fcfdfd] min-h-screen pb-24">
+    <main class="max-w-[1600px] mx-auto p-10">
+      <!-- HEADER -->
+      <header class="mb-12 flex justify-between items-end">
+        <div>
+          <h1
+            class="text-3xl font-black text-slate-900 tracking-tighter uppercase"
+          >
+            Compliance <span class="text-emerald-600">Oversight</span>
+          </h1>
+          <p class="text-sm text-slate-500 font-medium italic mt-1 max-w-xl">
+            Automated GST verification, tax recovery, and statutory reporting
+            (FY 2026).
+          </p>
+        </div>
+
+        <div class="flex space-x-3">
+          <button class="filter-btn hover:border-emerald-500">
+            Download GSTR-1
+          </button>
+          <button
+            class="bg-emerald-600 text-white px-8 py-3 rounded-2xl font-black text-[10px] uppercase tracking-widest shadow-xl shadow-emerald-100"
+          >
+            Sync with GSTN
+          </button>
+        </div>
+      </header>
+
+      <!-- STATS -->
+      <section class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-14">
+        <div class="stat-card">
+          <p
+            class="text-[10px] font-black text-slate-400 uppercase tracking-widest"
+          >
+            Active GST Sellers
+          </p>
+          <h3 class="text-4xl font-black text-slate-800 mt-2">98.2%</h3>
+          <div class="w-full h-1.5 bg-slate-100 rounded-full mt-4">
+            <div class="w-[98%] h-full bg-emerald-500 rounded-full"></div>
+          </div>
+        </div>
+
+        <div class="bg-slate-900 p-8 rounded-[3rem] shadow-2xl text-white">
+          <p
+            class="text-[10px] font-black opacity-50 uppercase tracking-widest"
+          >
+            TCS Recovered (MTD)
+          </p>
+          <h3 class="text-4xl font-black text-emerald-400 mt-2">₹ 14.5 L</h3>
+          <p class="text-[9px] font-bold mt-4 uppercase italic text-slate-400">
+            Scheduled for government deposit
+          </p>
+        </div>
+
+        <div class="stat-card">
+          <p
+            class="text-[10px] font-black text-slate-400 uppercase tracking-widest"
+          >
+            Pending Verifications
+          </p>
+          <h3 class="text-4xl font-black text-orange-500 mt-2">24</h3>
+          <p class="text-[9px] font-bold mt-4 uppercase text-slate-400">
+            KYC / GST renewal required
+          </p>
+        </div>
+      </section>
+
+      <!-- LEDGER -->
+      <section
+        class="bg-white rounded-[3rem] shadow-xl border border-slate-100 overflow-hidden"
+      >
+        <div class="p-8 border-b border-slate-50 bg-slate-50/20">
+          <h4
+            class="text-xs font-black text-slate-400 uppercase tracking-widest"
+          >
+            Seller Tax Compliance Ledger
+          </h4>
+        </div>
+
+        <table class="w-full text-left">
+          <thead>
+            <tr class="bg-slate-50/50">
+              <th class="px-10 py-6 table-head">Entity & GSTIN</th>
+              <th class="px-10 py-6 table-head">Verification</th>
+              <th class="px-10 py-6 table-head text-center">TCS Rate</th>
+              <th class="px-10 py-6 table-head">Last Filing</th>
+              <th class="px-10 py-6 table-head text-right">Documents</th>
+            </tr>
+          </thead>
+
+          <tbody class="divide-y divide-slate-50">
+            <tr
+              class="hover:bg-emerald-50/10 transition"
+              data-ledger-id="LEDGER-GST-99212"
+            >
+              <td class="px-10 py-8">
+                <p class="text-sm font-black text-slate-800 tracking-tighter">
+                  09AAACH****R1ZZ
+                </p>
+                <p class="text-[10px] text-slate-400 font-bold italic mt-1">
+                  Global Tech Solution Pvt Ltd
+                </p>
+              </td>
+
+              <td class="px-10 py-8">
+                <span
+                  class="px-4 py-1.5 rounded-full text-[9px] font-black uppercase tracking-widest badge-success"
+                >
+                  <i class="fa fa-circle-check mr-1"></i> GST Active
+                </span>
+              </td>
+
+              <td
+                class="px-10 py-8 text-center text-sm font-black text-slate-700 italic"
+              >
+                1%
+              </td>
+
+              <td class="px-10 py-8">
+                <p class="text-xs font-bold text-slate-600">Jan 2026</p>
+                <p class="text-[9px] text-emerald-500 font-bold uppercase">
+                  Filed
+                </p>
+              </td>
+
+              <td class="px-10 py-8 text-right">
+                <button
+                  class="w-10 h-10 bg-slate-100 text-slate-400 rounded-xl hover:bg-emerald-600 hover:text-white transition"
+                >
+                  <i class="fa fa-download"></i>
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+  </body>
+</html>

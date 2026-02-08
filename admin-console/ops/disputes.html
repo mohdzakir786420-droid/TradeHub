@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>TradeHub Admin | Dispute Arbitration</title>
+
+    <!-- SECURITY BASICS -->
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            borderRadius: { "4xl": "2.5rem" },
+          },
+        },
+      };
+    </script>
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+  </head>
+
+  <body
+    class="bg-[#f8fafc] dark:bg-gray-950 text-gray-900 dark:text-gray-100 min-h-screen"
+  >
+    <!-- HEADER -->
+    <header
+      class="max-w-[1600px] mx-auto px-10 pt-10 flex justify-between items-center"
+    >
+      <div>
+        <h1 class="text-3xl font-black italic">
+          Operations <span class="text-red-600">Disputes</span>
+        </h1>
+        <p class="text-sm text-gray-400 mt-1">
+          Evidence-based arbitration & conflict resolution
+        </p>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <button
+          class="px-5 py-3 bg-white dark:bg-gray-900 border rounded-2xl text-[10px] font-black uppercase"
+        >
+          Export Report
+        </button>
+        <button
+          onclick="toggleDark()"
+          class="px-4 py-3 bg-gray-900 text-white rounded-2xl"
+        >
+          <i class="fa fa-moon"></i>
+        </button>
+      </div>
+    </header>
+
+    <main class="max-w-[1600px] mx-auto p-10 space-y-12">
+      <!-- METRICS -->
+      <section class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <article
+          class="bg-white dark:bg-gray-900 p-8 rounded-4xl shadow border-t-8 border-red-500"
+        >
+          <p class="text-[10px] font-black uppercase text-gray-400">
+            Open Disputes
+          </p>
+          <h3 class="text-4xl font-black text-red-600 mt-2">42</h3>
+        </article>
+
+        <article
+          class="bg-white dark:bg-gray-900 p-8 rounded-4xl shadow border-t-8 border-blue-500"
+        >
+          <p class="text-[10px] font-black uppercase text-gray-400">
+            Avg Resolution Time
+          </p>
+          <h3 class="text-4xl font-black mt-2">4.2 Hrs</h3>
+        </article>
+
+        <article class="bg-gray-900 p-8 rounded-4xl shadow-xl text-white">
+          <p class="text-[10px] font-black uppercase opacity-60">
+            High Priority
+          </p>
+          <h3 class="text-4xl font-black text-orange-400 mt-2">12</h3>
+        </article>
+      </section>
+
+      <!-- DISPUTE TABLE -->
+      <section
+        class="bg-white dark:bg-gray-900 rounded-4xl shadow-xl overflow-hidden"
+      >
+        <header
+          class="p-8 flex justify-between items-center border-b dark:border-gray-800"
+        >
+          <h2
+            class="text-xs font-black uppercase tracking-widest text-gray-400"
+          >
+            Active Investigation Queue
+          </h2>
+
+          <span
+            class="px-4 py-1.5 bg-orange-100 text-orange-600 rounded-lg text-[9px] font-black uppercase"
+          >
+            SLA Risk
+          </span>
+        </header>
+
+        <table class="w-full">
+          <thead class="bg-gray-50 dark:bg-gray-800">
+            <tr>
+              <th
+                class="px-10 py-6 text-[10px] font-black uppercase text-gray-400"
+              >
+                Case
+              </th>
+              <th
+                class="px-10 py-6 text-[10px] font-black uppercase text-gray-400"
+              >
+                Parties
+              </th>
+              <th
+                class="px-10 py-6 text-[10px] font-black uppercase text-gray-400"
+              >
+                Claim
+              </th>
+              <th
+                class="px-10 py-6 text-[10px] font-black uppercase text-gray-400"
+              >
+                Evidence
+              </th>
+              <th
+                class="px-10 py-6 text-[10px] font-black uppercase text-gray-400 text-right"
+              >
+                Action
+              </th>
+            </tr>
+          </thead>
+
+          <tbody class="divide-y dark:divide-gray-800">
+            <tr class="hover:bg-blue-50/10 transition">
+              <td class="px-10 py-8">
+                <p class="font-black">#ORD-22910</p>
+                <p class="text-[9px] uppercase text-gray-400">DISP-8821</p>
+              </td>
+
+              <td class="px-10 py-8 space-y-1">
+                <p class="text-xs font-black text-blue-600">
+                  Buyer: Rahul Verma
+                </p>
+                <p class="text-xs font-black text-gray-400">
+                  Seller: Vicky Mobile Hub
+                </p>
+              </td>
+
+              <td class="px-10 py-8 text-sm italic text-gray-600">
+                Empty box received instead of iPhone 13
+              </td>
+
+              <td class="px-10 py-8 flex gap-2">
+                <span
+                  class="w-9 h-9 bg-green-100 text-green-600 rounded-lg flex items-center justify-center"
+                  aria-label="Buyer video"
+                >
+                  <i class="fa fa-video"></i>
+                </span>
+                <span
+                  class="w-9 h-9 bg-blue-100 text-blue-600 rounded-lg flex items-center justify-center"
+                  aria-label="Seller invoice"
+                >
+                  <i class="fa fa-file-invoice"></i>
+                </span>
+              </td>
+
+              <td class="px-10 py-8 text-right space-x-2">
+                <button
+                  class="px-5 py-2 bg-gray-900 text-white rounded-xl text-[9px] font-black uppercase"
+                >
+                  Review
+                </button>
+                <button
+                  class="px-4 py-2 bg-red-50 text-red-600 rounded-xl text-[9px] font-black uppercase"
+                >
+                  Reject
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- ETHICS -->
+      <section
+        class="bg-blue-600 p-10 rounded-4xl text-white shadow-2xl relative overflow-hidden"
+      >
+        <div class="flex items-center gap-8 relative z-10">
+          <div
+            class="w-20 h-20 bg-white/20 rounded-full flex items-center justify-center text-3xl border border-white/30"
+          >
+            <i class="fa fa-gavel"></i>
+          </div>
+          <div>
+            <h3 class="text-2xl font-black italic">Arbitration Ethics</h3>
+            <p class="text-sm opacity-80 mt-2 max-w-2xl">
+              Every verdict impacts Buyer & Seller Trust Score. Approved refunds
+              auto-sync with ledger & reconciliation services.
+            </p>
+          </div>
+        </div>
+        <i
+          class="fa fa-scale-balanced absolute -right-10 -top-10 text-[12rem] opacity-5"
+        ></i>
+      </section>
+    </main>
+
+    <footer class="text-center text-[10px] text-gray-400 py-10">
+      © 2026 TradeHub • Dispute Resolution Engine
+    </footer>
+
+    <script>
+      function toggleDark() {
+        document.documentElement.classList.toggle("dark");
+      }
+    </script>
+  </body>
+</html>

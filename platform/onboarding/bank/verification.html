@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>TradeHub | Bank Verification</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+
+    <!-- Guards -->
+    <script src="/platform/security/route-guard.js"></script>
+    <script src="/platform/onboarding/guards/onboarding-guard.js"></script>
+  </head>
+
+  <body class="bg-[#f8fafc] min-h-screen">
+    <!-- HEADER -->
+    <div class="bg-white border-b px-8 py-4 shadow-sm">
+      <h1 class="text-xl font-bold text-[#2874f0]">
+        TradeHub
+        <span class="text-gray-400 text-sm font-normal">| Onboarding</span>
+      </h1>
+    </div>
+
+    <!-- CONTENT -->
+    <main class="max-w-2xl mx-auto mt-12 px-4">
+      <div class="bg-white rounded-2xl shadow-lg border p-8">
+        <h2 class="text-2xl font-bold mb-2">Banking Information</h2>
+        <p class="text-gray-500 text-sm mb-8">
+          Used for all settlements and payouts
+        </p>
+
+        <form id="bankForm" class="space-y-6">
+          <!-- ACCOUNT HOLDER -->
+          <div>
+            <label class="text-xs font-bold text-gray-500 uppercase"
+              >Account Holder Name</label
+            >
+            <input
+              type="text"
+              id="holderName"
+              required
+              placeholder="As per bank records"
+              class="w-full px-4 py-3 border-2 border-gray-100 rounded-xl focus:border-[#2874f0] outline-none font-semibold"
+            />
+          </div>
+
+          <!-- ACCOUNT NUMBER -->
+          <div class="grid md:grid-cols-2 gap-4">
+            <div>
+              <label class="text-xs font-bold text-gray-500 uppercase"
+                >Account Number</label
+              >
+              <input
+                type="password"
+                id="accNo"
+                required
+                class="w-full px-4 py-3 border-2 border-gray-100 rounded-xl focus:border-[#2874f0] outline-none font-mono font-bold tracking-widest"
+              />
+            </div>
+
+            <div>
+              <label class="text-xs font-bold text-gray-500 uppercase"
+                >Confirm Account Number</label
+              >
+              <input
+                type="password"
+                id="confirmAccNo"
+                required
+                class="w-full px-4 py-3 border-2 border-gray-100 rounded-xl focus:border-[#2874f0] outline-none font-mono font-bold tracking-widest"
+              />
+            </div>
+          </div>
+
+          <p id="accError" class="hidden text-xs text-red-500 font-semibold">
+            Account numbers do not match
+          </p>
+
+          <!-- IFSC -->
+          <div>
+            <label class="text-xs font-bold text-gray-500 uppercase"
+              >IFSC Code</label
+            >
+            <input
+              type="text"
+              id="ifscInput"
+              maxlength="11"
+              required
+              placeholder="SBIN0001234"
+              class="w-full px-4 py-3 border-2 border-gray-100 rounded-xl focus:border-[#2874f0] outline-none font-mono font-bold tracking-widest uppercase"
+            />
+            <p
+              id="ifscError"
+              class="hidden text-xs text-red-500 font-semibold mt-1"
+            >
+              Invalid IFSC format
+            </p>
+          </div>
+
+          <!-- BANK PROOF -->
+          <div>
+            <label class="text-xs font-bold text-gray-500 uppercase">
+              Cancelled Cheque / Passbook (Required)
+            </label>
+
+            <label
+              class="mt-2 flex flex-col items-center justify-center w-full h-32 border-2 border-dashed border-gray-200 rounded-xl cursor-pointer bg-gray-50 hover:bg-blue-50 transition"
+            >
+              <i class="fa fa-university text-gray-400 text-2xl mb-2"></i>
+              <p class="text-xs font-semibold text-gray-500">Click to upload</p>
+
+              <input
+                type="file"
+                id="bankProof"
+                hidden
+                accept=".pdf,.jpg,.jpeg,.png"
+              />
+            </label>
+
+            <p
+              id="fileError"
+              class="hidden text-xs text-red-500 font-semibold mt-2"
+            >
+              Invalid file
+            </p>
+          </div>
+
+          <!-- SUBMIT -->
+          <button
+            type="submit"
+            class="w-full bg-[#2874f0] text-white py-4 rounded-xl font-bold text-lg hover:bg-blue-700 transition shadow-lg"
+          >
+            Submit for Approval
+          </button>
+        </form>
+      </div>
+    </main>
+
+    <!-- ================= JS ================= -->
+    <script>
+      const accNo = document.getElementById("accNo");
+      const confirmAcc = document.getElementById("confirmAccNo");
+      const accError = document.getElementById("accError");
+      const ifsc = document.getElementById("ifscInput");
+      const ifscError = document.getElementById("ifscError");
+      const fileInput = document.getElementById("bankProof");
+      const fileError = document.getElementById("fileError");
+      const form = document.getElementById("bankForm");
+
+      const IFSC_REGEX = /^[A-Z]{4}0[A-Z0-9]{6}$/;
+      const MAX_FILE = 5 * 1024 * 1024;
+
+      /* Prevent paste */
+      confirmAcc.onpaste = (e) => e.preventDefault();
+
+      /* IFSC uppercase */
+      ifsc.addEventListener("input", (e) => {
+        e.target.value = e.target.value.toUpperCase();
+      });
+
+      /* Account match */
+      confirmAcc.addEventListener("input", () => {
+        if (accNo.value && confirmAcc.value !== accNo.value) {
+          accError.classList.remove("hidden");
+        } else {
+          accError.classList.add("hidden");
+        }
+      });
+
+      /* File validation */
+      fileInput.onchange = (e) => {
+        const file = e.target.files[0];
+        fileError.classList.add("hidden");
+
+        if (!file) return;
+
+        if (file.size > MAX_FILE) {
+          fileError.innerText = "File must be under 5MB";
+          fileError.classList.remove("hidden");
+          return;
+        }
+
+        if (
+          !["application/pdf", "image/jpeg", "image/png"].includes(file.type)
+        ) {
+          fileError.innerText = "Only PDF, JPG or PNG allowed";
+          fileError.classList.remove("hidden");
+        }
+      };
+
+      /* Submit */
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        if (accNo.value !== confirmAcc.value) {
+          accError.classList.remove("hidden");
+          return;
+        }
+
+        if (!IFSC_REGEX.test(ifsc.value)) {
+          ifscError.classList.remove("hidden");
+          return;
+        } else {
+          ifscError.classList.add("hidden");
+        }
+
+        if (!fileInput.files[0]) {
+          fileError.innerText = "Bank proof is required";
+          fileError.classList.remove("hidden");
+          return;
+        }
+
+        // 🔜 send to backend via services/api-client.js
+        alert("Bank details submitted successfully ✔");
+      });
+    </script>
+  </body>
+</html>

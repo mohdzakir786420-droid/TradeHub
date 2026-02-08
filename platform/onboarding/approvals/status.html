@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TradeHub | Bank Verification</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+  </head>
+
+  <body class="bg-[#f8fafc] min-h-screen">
+    <header
+      class="bg-white border-b px-8 py-4 flex justify-between items-center shadow-sm"
+    >
+      <h1 class="text-xl font-black text-[#2874f0]">
+        TradeHub
+        <span class="text-gray-400 font-normal text-sm"
+          >| Secure Onboarding</span
+        >
+      </h1>
+    </header>
+
+    <main class="max-w-2xl mx-auto mt-12 px-4">
+      <div class="bg-white rounded-2xl shadow-xl border border-gray-100 p-8">
+        <h2 class="text-2xl font-extrabold text-gray-800 mb-2">
+          Bank Verification
+        </h2>
+        <p class="text-gray-500 text-sm mb-8">
+          Your settlement account will be securely verified before payouts.
+        </p>
+
+        <!-- ALERT -->
+        <div
+          id="alertBox"
+          class="hidden mb-6 p-4 rounded-xl text-sm font-bold"
+        ></div>
+
+        <form id="bankForm" class="space-y-6">
+          <div>
+            <label class="text-xs font-bold text-gray-500 uppercase"
+              >Account Holder Name</label
+            >
+            <input
+              required
+              type="text"
+              class="w-full px-4 py-3 border-2 rounded-xl font-semibold focus:border-[#2874f0]"
+            />
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-4">
+            <div>
+              <label class="text-xs font-bold text-gray-500 uppercase"
+                >Account Number</label
+              >
+              <input
+                id="accNo"
+                required
+                type="password"
+                class="w-full px-4 py-3 border-2 rounded-xl font-mono tracking-widest font-bold"
+              />
+            </div>
+
+            <div>
+              <label class="text-xs font-bold text-gray-500 uppercase"
+                >Confirm Account</label
+              >
+              <input
+                id="confirmAcc"
+                required
+                type="text"
+                class="w-full px-4 py-3 border-2 rounded-xl font-mono tracking-widest font-bold"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label class="text-xs font-bold text-gray-500 uppercase"
+              >IFSC Code</label
+            >
+            <input
+              id="ifsc"
+              required
+              maxlength="11"
+              class="w-full px-4 py-3 border-2 rounded-xl font-mono tracking-widest uppercase font-bold"
+            />
+          </div>
+
+          <div>
+            <label class="text-xs font-bold text-gray-500 uppercase"
+              >Bank Proof</label
+            >
+            <input
+              id="proof"
+              required
+              type="file"
+              class="w-full border-2 border-dashed p-6 rounded-xl bg-gray-50"
+            />
+          </div>
+
+          <button
+            id="submitBtn"
+            class="w-full bg-[#2874f0] text-white py-4 rounded-xl font-black text-lg hover:bg-blue-700"
+          >
+            Submit for Verification
+          </button>
+        </form>
+      </div>
+    </main>
+
+    <script>
+      const form = document.getElementById("bankForm");
+      const alertBox = document.getElementById("alertBox");
+      const btn = document.getElementById("submitBtn");
+      const acc = document.getElementById("accNo");
+      const confirmAcc = document.getElementById("confirmAcc");
+      const ifsc = document.getElementById("ifsc");
+
+      confirmAcc.onpaste = (e) => e.preventDefault();
+      ifsc.addEventListener(
+        "input",
+        (e) => (e.target.value = e.target.value.toUpperCase()),
+      );
+
+      function showAlert(msg, type) {
+        alertBox.className = `mb-6 p-4 rounded-xl text-sm font-bold ${
+          type === "error"
+            ? "bg-red-50 text-red-600"
+            : "bg-green-50 text-green-600"
+        }`;
+        alertBox.textContent = msg;
+        alertBox.classList.remove("hidden");
+      }
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        if (acc.value !== confirmAcc.value) {
+          return showAlert("Account number mismatch", "error");
+        }
+
+        if (!/^[A-Z]{4}0[A-Z0-9]{6}$/.test(ifsc.value)) {
+          return showAlert("Invalid IFSC format", "error");
+        }
+
+        btn.innerHTML = "Verifying...";
+        btn.disabled = true;
+
+        setTimeout(() => {
+          showAlert("Bank details submitted successfully", "success");
+          setTimeout(() => {
+            window.location.href = "../approvals/status.html";
+          }, 1500);
+        }, 2000);
+      });
+    </script>
+  </body>
+</html>
