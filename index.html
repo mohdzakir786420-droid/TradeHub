@@ -467,3 +467,15 @@
     <script src="assets/js/app.js"></script>
   </body>
 </html>
+<div class="auth-container">
+    <input type="text" id="phone-number" placeholder="+919876543210">
+    <button id="send-otp-btn">Send OTP</button>
+
+    <div id="recaptcha-container"></div>
+
+    <hr>
+    <input type="text" id="otp-code" placeholder="Enter 6-digit OTP">
+    <button id="verify-otp-btn">Verify OTP</button>
+</div>
+<script type="module" src="./firebase-config.js"></script>
+<script type="module" src="./auth-logic.js"></script>
